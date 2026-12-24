@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Testes das Regras — Assistente de Estudos</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background: #f4f6f8; }
+    .box { max-width: 700px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 8px; }
+    .passou { color: #22543d; background: #c6f6d5; padding: 8px 12px; border-radius: 4px; margin: 6px 0; }
+    .falhou { color: #822727; background: #fed7d7; padding: 8px 12px; border-radius: 4px; margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Testes automáticos da regra de resultado</h1>
+    <div id="resultados"></div>
+    <h2 id="resumo"></h2>
+  </div>
+
+  <script src="regras.js"></script>
+  <script>
+    const resultadosEl = document.getElementById('resultados');
+    let total = 0;
+    let passaram = 0;
+
+    function testar(nome, condicao) {
+      total++;
+      const div = document.createElement('div');
+      if (condicao) {
+        passaram++;
+        div.className = 'passou';
+        div.textContent = 'PASSOU: ' + nome;
+      } else {
+        div.className = 'falhou';
+        div.textContent = 'FALHOU: ' + nome;
+      }
+      resultadosEl.appendChild(div);
+    }
+
+    const r4 = RegrasDiagnostico.avaliarHabilidade(4);
+    testar('4 acertos -> consolidada e sem extra', r4.resultado === 'consolidada' && r4.precisaExtra === false);
+
+    const r3 = RegrasDiagnostico.avaliarHabilidade(3);
+    testar('3 acertos -> inconclusiva e com extra', r3.resultado === 'inconclusiva' && r3.precisaExtra === true);
+
+    [0, 1, 2].forEach((n) => {
+      const r = RegrasDiagnostico.avaliarHabilidade(n);
+      testar(`${n} acertos -> precisa de reforço e sem extra`, r.resultado === 'precisa de reforço' && r.precisaExtra === false);
+    });
+
+    testar(
+      'Duas habilidades com reforço -> começar pela Habilidade 1',
+      RegrasDiagnostico.sugerirEstudo('precisa de reforço', 'precisa de reforço').includes('Habilidade 1')
+    );
+    testar(
+      'Só Habilidade 1 com reforço -> Habilidade 1',
+      RegrasDiagnostico.sugerirEstudo('precisa de reforço', 'consolidada').includes('Habilidade 1')
+    );
+    testar(
+      'Só Habilidade 2 com reforço -> Habilidade 2',
+      RegrasDiagnostico.sugerirEstudo('consolidada', 'precisa de reforço').includes('Habilidade 2')
+    );
+    testar(
+      'Habilidade inconclusiva -> orientar avaliar questão extra',
+      RegrasDiagnostico.sugerirEstudo('inconclusiva', 'consolidada').includes('extra')
+    );
+    testar(
+      'Duas consolidadas -> pode avançar',
+      RegrasDiagnostico.sugerirEstudo('consolidada', 'consolidada').includes('consolidadas')
+    );
+
+    const reg = RegrasDiagnostico.criarRegistroResposta({
+      codigoAluno: 'A-001',
+      data: '2026-12-24',
+      habilidade: 1,
+      numeroQuestao: 1,
+      alternativaMarcada: 'C',
+      acertou: true
+    });
+    testar(
+      'Registro de resposta contém código, data, habilidade, questão, alternativa e acerto',
+      reg.codigoAluno === 'A-001' &&
+      reg.data === '2026-12-24' &&
+      reg.habilidade === 1 &&
+      reg.numeroQuestao === 1 &&
+      reg.alternativaMarcada === 'C' &&
+      reg.acertou === true
+    );
+
+    document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
+  </script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistente de Estudos de Matemática — Protótipo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f6f8;
+      color: #222;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.5rem;
+      color: #1a365d;
+    }
+    h2 {
+      font-size: 1.2rem;
+      color: #2b4c7e;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 24px;
+    }
+    .aviso {
+      background: #edf2f7;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    label.campo {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      width: 100%;
+      max-width: 260px;
+      padding: 8px 12px;
+      font-size: 1rem;
+      border: 1px solid #cbd5e0;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .questao {
+      margin-bottom: 20px;
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+    .questao-titulo {
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .alternativa {
+      display: block;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .alternativa input {
+      margin-right: 8px;
+    }
+    button {
+      background-color: #2b6cb0;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+    button:hover {
+      background-color: #2c5282;
+    }
+    button.secundario {
+      background-color: #718096;
+      margin-left: 8px;
+    }
+    button.secundario:hover {
+      background-color: #4a5568;
+    }
+    .escondido {
+      display: none;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+    .badge-consolidada { background: #c6f6d5; color: #22543d; }
+    .badge-inconclusiva { background: #fefcbf; color: #744210; }
+    .badge-reforco { background: #fed7d7; color: #822727; }
+    .sugestao-box {
+      background: #ebf8ff;
+      border-left: 4px solid #3182ce;
+      padding: 14px 16px;
+      margin: 16px 0;
+      border-radius: 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #edf2f7;
+    }
+    .erro-msg {
+      color: #c53030;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Assistente de Estudos de Matemática (Protótipo)</h1>
+
+    <!-- TELA 1: PROVA -->
+    <section id="tela-prova">
+      <div class="aviso">
+        Use apenas um <strong>código inventado</strong> para identificar o aluno (exemplo: <code>A-001</code>). Não use nomes reais.
+      </div>
+
+      <label class="campo" for="codigo-aluno">Código do aluno:</label>
+      <input type="text" id="codigo-aluno" placeholder="Ex: A-001" value="A-001">
+
+      <div id="container-questoes"></div>
+
+      <div id="erro-prova" class="erro-msg escondido"></div>
+      <button id="btn-finalizar" type="button">Finalizar e ver resultado</button>
+    </section>
+
+    <!-- TELA 1B: QUESTÃO EXTRA (quando acertar 3 de 4) -->
+    <section id="tela-extra" class="escondido">
+      <h2>Questão extra</h2>
+      <div class="aviso">
+        O resultado ficou <strong>inconclusivo</strong> (3 acertos de 4). Responda à questão extra abaixo para ajudar o professor na avaliação.
+      </div>
+      <div id="container-extras"></div>
+      <div id="erro-extra" class="erro-msg escondido"></div>
+      <button id="btn-concluir-extra" type="button">Ver relatório final</button>
+    </section>
+
+    <!-- TELA 2: RELATÓRIO -->
+    <section id="tela-relatorio" class="escondido">
+      <h2>Relatório do Diagnóstico</h2>
+      <p><strong>Código do aluno:</strong> <span id="rel-codigo"></span> | <strong>Data:</strong> <span id="rel-data"></span></p>
+
+      <div id="rel-resumo-habilidades"></div>
+
+      <div class="sugestao-box">
+        <strong>O que estudar primeiro:</strong>
+        <p id="rel-sugestao" style="margin: 6px 0 0 0;"></p>
+      </div>
+
+      <h3>Respostas registradas</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Habilidade</th>
+            <th>Questão</th>
+            <th>Marcada</th>
+            <th>Gabarito</th>
+            <th>Situação</th>
+          </tr>
+        </thead>
+        <tbody id="rel-tabela-respostas"></tbody>
+      </table>
+
+      <button id="btn-nova-prova" type="button" class="secundario" style="margin-left: 0; margin-top: 20px;">Fazer nova avaliação</button>
+    </section>
+  </div>
+
+  <script src="regras.js"></script>
+  <script>
+    const HABILIDADES = [
+      {
+        numero: 1,
+        nome: 'Habilidade 1: Quatro operações com números naturais e problemas',
+        questoes: [
+          {
+            numero: 1,
+            enunciado: 'Quanto é 1.005 − 378?',
+            alternativas: { A: '1.373', B: '737', C: '627', D: '727', E: 'Não sei' },
+            gabarito: 'C'
+          },
+          {
+            numero: 2,
+            enunciado: 'Quanto é 24 × 15?',
+            alternativas: { A: '360', B: '144', C: '220', D: '39', E: 'Não sei' },
+            gabarito: 'A'
+          },
+          {
+            numero: 3,
+            enunciado: '158 alunos vão a um passeio em vans de 12 lugares. Quantas vans são necessárias, no mínimo?',
+            alternativas: { A: '13', B: '14', C: '170', D: '12', E: 'Não sei' },
+            gabarito: 'B'
+          },
+          {
+            numero: 4,
+            enunciado: 'Quanto é 587 + 946?',
+            alternativas: { A: '1.423', B: '1.533', C: '1.433', D: '1.523', E: 'Não sei' },
+            gabarito: 'B'
+          }
+        ],
+        extra: {
+          numero: 5,
+          enunciado: 'Quanto é 144 ÷ 6?',
+          alternativas: { A: '24', B: '26', C: '138', D: '864', E: 'Não sei' },
+          gabarito: 'A'
+        }
+      },
+      {
+        numero: 2,
+        nome: 'Habilidade 2: Comparar e reconhecer frações equivalentes',
+        questoes: [
+          {
+            numero: 1,
+            enunciado: 'Qual fração é equivalente a 2/3?',
+            alternativas: { A: '3/4', B: '4/6', C: '2/6', D: '6/6', E: 'Não sei' },
+            gabarito: 'B'
+          },
+          {
+            numero: 2,
+            enunciado: 'Maria comeu 3/4 de uma pizza e João comeu 5/8 de outra, do mesmo tamanho. Quem comeu mais?',
+            alternativas: {
+              A: 'João',
+              B: 'Maria',
+              C: 'Comeram a mesma quantidade',
+              D: 'Não dá para comparar, porque os números de baixo são diferentes',
+              E: 'Não sei'
+            },
+            gabarito: 'B'
+          },
+          {
+            numero: 3,
+            enunciado: 'Complete: 3/4 = ?/20.',
+            alternativas: { A: '15', B: '19', C: '3', D: '12', E: 'Não sei' },
+            gabarito: 'A'
+          },
+          {
+            numero: 4,
+            enunciado: 'Qual é a forma mais simples de 12/18?',
+            alternativas: { A: '6/9', B: '2/3', C: '2/8', D: '4/6', E: 'Não sei' },
+            gabarito: 'B'
+          }
+        ],
+        extra: {
+          numero: 5,
+          enunciado: 'Qual opção mostra as frações da menor para a maior?',
+          alternativas: {
+            A: '1/2, 2/5, 7/10',
+            B: '2/5, 1/2, 7/10',
+            C: '7/10, 2/5, 1/2',
+            D: '7/10, 1/2, 2/5',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        }
+      }
+    ];
+
+    let estadoAtual = {
+      codigoAluno: '',
+      data: '',
+      registros: [],
+      avaliacoes: {},
+      habilidadesComExtra: []
+    };
+
+    function renderizarQuestao(habNumero, q, prefixoName) {
+      const div = document.createElement('div');
+      div.className = 'questao';
+
+      const titulo = document.createElement('div');
+      titulo.className = 'questao-titulo';
+      titulo.textContent = `${q.numero}${q.numero === 5 ? ' (extra)' : ''}. ${q.enunciado}`;
+      div.appendChild(titulo);
+
+      Object.entries(q.alternativas).forEach(([letra, texto]) => {
+        const label = document.createElement('label');
+        label.className = 'alternativa';
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = `${prefixoName}-h${habNumero}-q${q.numero}`;
+        input.value = letra;
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(`${letra}) ${texto}`));
+        div.appendChild(label);
+      });
+
+      return div;
+    }
+
+    function iniciarProva() {
+      const container = document.getElementById('container-questoes');
+      container.innerHTML = '';
+
+      HABILIDADES.forEach((hab) => {
+        const h2 = document.createElement('h2');
+        h2.textContent = hab.nome;
+        container.appendChild(h2);
+
+        hab.questoes.forEach((q) => {
+          container.appendChild(renderizarQuestao(hab.numero, q, 'resp'));
+        });
+      });
+    }
+
+    function obterDataHoje() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    document.getElementById('btn-finalizar').addEventListener('click', () => {
+      const codigoAluno = document.getElementById('codigo-aluno').value.trim();
+      const erroEl = document.getElementById('erro-prova');
+      erroEl.classList.add('escondido');
+
+      if (!codigoAluno) {
+        erroEl.textContent = 'Digite um código inventado para o aluno (ex: A-001).';
+        erroEl.classList.remove('escondido');
+        return;
+      }
+
+      const dataHoje = obterDataHoje();
+      const registros = [];
+      const avaliacoes = {};
+      const habilidadesComExtra = [];
+
+      for (const hab of HABILIDADES) {
+        let acertos = 0;
+        for (const q of hab.questoes) {
+          const marcada = document.querySelector(`input[name="resp-h${hab.numero}-q${q.numero}"]:checked`);
+          if (!marcada) {
+            erroEl.textContent = `Responda todas as questões antes de continuar (faltou a questão ${q.numero} da Habilidade ${hab.numero}).`;
+            erroEl.classList.remove('escondido');
+            return;
+          }
+          const acertou = marcada.value === q.gabarito;
+          if (acertou) acertos++;
+
+          registros.push(RegrasDiagnostico.criarRegistroResposta({
+            codigoAluno,
+            data: dataHoje,
+            habilidade: hab.numero,
+            numeroQuestao: q.numero,
+            alternativaMarcada: marcada.value,
+            acertou
+          }));
+        }
+
+        const aval = RegrasDiagnostico.avaliarHabilidade(acertos);
+        avaliacoes[hab.numero] = {
+          acertosPrincipais: acertos,
+          resultado: aval.resultado,
+          precisaExtra: aval.precisaExtra
+        };
+
+        if (aval.precisaExtra) {
+          habilidadesComExtra.push(hab);
+        }
+      }
+
+      estadoAtual = {
+        codigoAluno,
+        data: dataHoje,
+        registros,
+        avaliacoes,
+        habilidadesComExtra
+      };
+
+      if (habilidadesComExtra.length > 0) {
+        mostrarTelaExtra(habilidadesComExtra);
+      } else {
+        mostrarRelatorio();
+      }
+    });
+
+    function mostrarTelaExtra(habilidadesComExtra) {
+      document.getElementById('tela-prova').classList.add('escondido');
+      document.getElementById('tela-extra').classList.remove('escondido');
+      const container = document.getElementById('container-extras');
+      container.innerHTML = '';
+
+      habilidadesComExtra.forEach((hab) => {
+        const h3 = document.createElement('h3');
+        h3.textContent = hab.nome;
+        container.appendChild(h3);
+        container.appendChild(renderizarQuestao(hab.numero, hab.extra, 'extra'));
+      });
+    }
+
+    document.getElementById('btn-concluir-extra').addEventListener('click', () => {
+      const erroEl = document.getElementById('erro-extra');
+      erroEl.classList.add('escondido');
+
+      for (const hab of estadoAtual.habilidadesComExtra) {
+        const marcada = document.querySelector(`input[name="extra-h${hab.numero}-q${hab.extra.numero}"]:checked`);
+        if (!marcada) {
+          erroEl.textContent = `Responda a questão extra da Habilidade ${hab.numero}.`;
+          erroEl.classList.remove('escondido');
+          return;
+        }
+        const acertou = marcada.value === hab.extra.gabarito;
+        estadoAtual.registros.push(RegrasDiagnostico.criarRegistroResposta({
+          codigoAluno: estadoAtual.codigoAluno,
+          data: estadoAtual.data,
+          habilidade: hab.numero,
+          numeroQuestao: hab.extra.numero,
+          alternativaMarcada: marcada.value,
+          acertou
+        }));
+      }
+
+      mostrarRelatorio();
+    });
+
+    function classeBadge(resultado) {
+      if (resultado === 'consolidada') return 'badge-consolidada';
+      if (resultado === 'inconclusiva') return 'badge-inconclusiva';
+      return 'badge-reforco';
+    }
+
+    function mostrarRelatorio() {
+      document.getElementById('tela-prova').classList.add('escondido');
+      document.getElementById('tela-extra').classList.add('escondido');
+      document.getElementById('tela-relatorio').classList.remove('escondido');
+
+      document.getElementById('rel-codigo').textContent = estadoAtual.codigoAluno;
+      document.getElementById('rel-data').textContent = estadoAtual.data;
+
+      const resumoEl = document.getElementById('rel-resumo-habilidades');
+      resumoEl.innerHTML = '';
+
+      HABILIDADES.forEach((hab) => {
+        const av = estadoAtual.avaliacoes[hab.numero];
+        const p = document.createElement('p');
+        p.innerHTML = `<strong>${hab.nome}:</strong> ${av.acertosPrincipais}/4 acertos — <span class="badge ${classeBadge(av.resultado)}">${av.resultado}</span>`;
+        resumoEl.appendChild(p);
+      });
+
+      const sugestao = RegrasDiagnostico.sugerirEstudo(
+        estadoAtual.avaliacoes[1].resultado,
+        estadoAtual.avaliacoes[2].resultado
+      );
+      document.getElementById('rel-sugestao').textContent = sugestao;
+
+      const tbody = document.getElementById('rel-tabela-respostas');
+      tbody.innerHTML = '';
+      estadoAtual.registros.forEach((reg) => {
+        const hab = HABILIDADES.find((h) => h.numero === reg.habilidade);
+        const q = reg.numeroQuestao === 5
+          ? hab.extra
+          : hab.questoes.find((item) => item.numero === reg.numeroQuestao);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>Habilidade ${reg.habilidade}</td>
+          <td>Questão ${reg.numeroQuestao}${reg.numeroQuestao === 5 ? ' (extra)' : ''}</td>
+          <td>${reg.alternativaMarcada}</td>
+          <td>${q.gabarito}</td>
+          <td>${reg.acertou ? 'Acertou' : 'Errou'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('btn-nova-prova').addEventListener('click', () => {
+      document.getElementById('tela-relatorio').classList.add('escondido');
+      document.getElementById('tela-prova').classList.remove('escondido');
+      iniciarProva();
+    });
+
+    iniciarProva();
+  </script>
+</body>
+</html>
