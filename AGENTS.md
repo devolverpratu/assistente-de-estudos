@@ -20,6 +20,7 @@ Você constrói e testa o app. O planejamento e a revisão do conteúdo são fei
 6. Nunca grave senhas ou chaves de API no código nem no GitHub.
 7. No fim de cada conversa, resuma: o que foi feito, decisões e próximo passo.
 8. Ao final de cada etapa, diga o que adicionar no Projeto do Claude e neste AGENTS.md, e onde.
+9. Depois de cada etapa aprovada e testada, faça commit e push, avisando antes.
 
 ## Primeira versão (cinco passos aprovados)
 1. Apresentar perguntas ligadas a habilidades.
@@ -67,6 +68,15 @@ Gabarito: 1-C, 2-A, 3-B, 4-B, 5-A.
 5 (extra). Qual opção mostra as frações da menor para a maior? A) 1/2, 2/5, 7/10  B) 2/5, 1/2, 7/10  C) 7/10, 2/5, 1/2  D) 7/10, 1/2, 2/5  E) Não sei
 
 Gabarito: 1-B, 2-B, 3-A, 4-B, 5-B.
+
+## Questões aprovadas: habilidade 3: números decimais
+1. 4,5 + 2,38? A) 2,83  B) 6,88  C) 6,43  D) 68,8  E) Não sei
+2. Qual é o maior? A) 0,125  B) 0,75  C) 0,8  D) 0,09  E) Não sei
+3. Ana comprou 3 cadernos de R$ 4,75 e pagou com R$ 20,00. Troco? A) R$ 5,75  B) R$ 15,25  C) R$ 14,25  D) R$ 6,75  E) Não sei
+4. Pedro disse que 2,5 × 0,4 = 10. O correto? A) Pedro acertou  B) É 1  C) É 0,1  D) É 2,9  E) Não sei
+5 (extra). Fita de 6 m em pedaços de 0,5 m. Quantos? A) 3  B) 12  C) 1,2  D) 5,5  E) Não sei
+
+Gabarito: 1-B, 2-C, 3-A, 4-B, 5-B.
 
 ## Diversidade das perguntas
 Variar os tipos para obter mais informação: cálculo direto, problema do cotidiano, comparação, achar o erro e interpretação. Cada alternativa errada deve indicar um possível erro.
