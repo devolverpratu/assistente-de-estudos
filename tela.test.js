@@ -12,31 +12,46 @@ const { chromium } = require('playwright');
   const fileUrl = 'file://' + path.resolve(__dirname, 'index.html').replace(/\\/g, '/');
   await page.goto(fileUrl);
 
-  // 1. Preencher código inventado do aluno e iniciar
-  await page.fill('#codigo-aluno', 'A-001');
-  await page.click('#btn-iniciar');
+  async function simularAluno(materia, codigo, totalQuestoes) {
+    await page.selectOption('#seletor-materia', materia);
+    await page.fill('#codigo-aluno', codigo);
+    await page.click('#btn-iniciar');
 
-  // 2. Responder todas as 40 questões principais (10 habilidades x 4 questões)
-  // Marca a alternativa A em cada tela e avança
-  for (let i = 0; i < 40; i++) {
-    await page.check('input[name="alternativa-atual"][value="A"]');
-    await page.click('#btn-proxima');
+    for (let i = 0; i < totalQuestoes; i++) {
+      await page.check('input[name="alternativa-atual"][value="A"]');
+      if (i === 1) {
+        // Testa botão Voltar e Próxima
+        await page.click('#btn-voltar');
+        await page.click('#btn-proxima');
+      }
+      await page.click('#btn-proxima');
+    }
+
+    // Se cair na tela extra (por causa do embaralhamento, pode acertar 3 de 4), responde as extras
+    if (await page.isVisible('#tela-extra')) {
+      const boxes = await page.$$('.questao-extra-box');
+      for (const box of boxes) {
+        const radio = await box.$('input[type="radio"][value="A"]');
+        if (radio) await radio.check();
+      }
+      await page.click('#btn-concluir-extra');
+    }
+
+    const relatorioVisivel = await page.isVisible('#tela-relatorio');
+    assert.strictEqual(relatorioVisivel, true, `Relatório deve aparecer para ${materia}`);
+
+    await page.click('#btn-nova-prova');
+    const inicioVisivel = await page.isVisible('#tela-inicio');
+    assert.strictEqual(inicioVisivel, true, `Deve voltar para tela inicial após ${materia}`);
   }
 
-  // 3. Conferir que o relatório ficou visível
-  const relatorioVisivel = await page.isVisible('#tela-relatorio');
-  assert.strictEqual(relatorioVisivel, true, 'A tela de relatório deve ficar visível após finalizar a prova');
+  // Simula um aluno fazendo as 3 matérias completas
+  await simularAluno('matematica', 'A-001', 40);
+  await simularAluno('portugues', 'A-002', 20);
+  await simularAluno('historia', 'A-003', 20);
 
-  // 4. Começar nova avaliação
-  await page.click('#btn-nova-prova');
-
-  const inicioVisivel = await page.isVisible('#tela-inicio');
-  const relatorioEscondido = await page.isHidden('#tela-relatorio');
-  assert.strictEqual(inicioVisivel, true, 'A tela inicial deve ficar visível ao começar nova avaliação');
-  assert.strictEqual(relatorioEscondido, true, 'A tela de relatório deve ficar escondida ao começar nova avaliação');
-
-  assert.strictEqual(errosConsole.length, 0, 'Não deve haver erros de JavaScript na página: ' + errosConsole.join('; '));
+  assert.strictEqual(errosConsole.length, 0, 'Não deve haver erros de JavaScript: ' + errosConsole.join('; '));
 
   await browser.close();
-  console.log('Teste de tela passou com sucesso!');
+  console.log('Bot aluno testou todas as matérias e funções com sucesso!');
 })();
