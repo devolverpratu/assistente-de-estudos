@@ -132,6 +132,21 @@
       )
     );
 
+    const hab6 = Array.isArray(RegrasDiagnostico.HABILIDADES)
+      ? RegrasDiagnostico.HABILIDADES.find((h) => h.numero === 6)
+      : null;
+    const gabaritoEsperadoH6 = ['B', 'C', 'B', 'B'];
+    testar(
+      'Habilidade 6 (números inteiros) possui 4 questões principais e 1 extra com gabarito aprovado (1-B, 2-C, 3-B, 4-B, 5-C)',
+      Boolean(
+        hab6 &&
+        hab6.questoes.length === 4 &&
+        hab6.questoes.every((q, i) => q.gabarito === gabaritoEsperadoH6[i]) &&
+        hab6.extra &&
+        hab6.extra.gabarito === 'C'
+      )
+    );
+
     document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
   </script>
 </body>

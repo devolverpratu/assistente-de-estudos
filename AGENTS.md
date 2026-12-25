@@ -96,6 +96,15 @@ Gabarito: 1-B, 2-C, 3-B, 4-B, 5-B.
 
 Gabarito: 1-B, 2-C, 3-A, 4-B, 5-C.
 
+## Questões aprovadas: habilidade 6: operações com números inteiros
+1. Quanto é −8 + 5? A) −13  B) −3  C) 3  D) 13  E) Não sei
+2. A temperatura em uma cidade era de −4 °C pela manhã e subiu 7 °C à tarde. Qual foi a temperatura à tarde? A) −11 °C  B) 11 °C  C) 3 °C  D) −3 °C  E) Não sei
+3. Quanto é (−4) × (−6)? A) −24  B) 24  C) −10  D) 10  E) Não sei
+4. Pedro calculou 10 − (−3) = 7. O que está correto dizer? A) Pedro acertou  B) O resultado correto é 13  C) O resultado correto é −7  D) O resultado correto é −13  E) Não sei
+5 (extra). Uma conta bancária tinha saldo de −R$ 50,00 e recebeu um depósito de R$ 30,00. Qual é o novo saldo? A) −R$ 80,00  B) R$ 20,00  C) −R$ 20,00  D) R$ 80,00  E) Não sei
+
+Gabarito: 1-B, 2-C, 3-B, 4-B, 5-C.
+
 ## Diversidade das perguntas
 Variar os tipos para obter mais informação: cálculo direto, problema do cotidiano, comparação, achar o erro e interpretação. Cada alternativa errada deve indicar um possível erro.
 

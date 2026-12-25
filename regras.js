@@ -274,6 +274,48 @@
         alternativas: { A: '25%', B: '34%', C: '75%', D: '60%', E: 'Não sei' },
         gabarito: 'C'
       }
+    },
+    {
+      numero: 6,
+      nome: 'Habilidade 6: Operações com números inteiros',
+      questoes: [
+        {
+          numero: 1,
+          enunciado: 'Quanto é −8 + 5?',
+          alternativas: { A: '−13', B: '−3', C: '3', D: '13', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 2,
+          enunciado: 'A temperatura em uma cidade era de −4 °C pela manhã e subiu 7 °C à tarde. Qual foi a temperatura à tarde?',
+          alternativas: { A: '−11 °C', B: '11 °C', C: '3 °C', D: '−3 °C', E: 'Não sei' },
+          gabarito: 'C'
+        },
+        {
+          numero: 3,
+          enunciado: 'Quanto é (−4) × (−6)?',
+          alternativas: { A: '−24', B: '24', C: '−10', D: '10', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 4,
+          enunciado: 'Pedro calculou 10 − (−3) = 7. O que está correto dizer?',
+          alternativas: {
+            A: 'Pedro acertou',
+            B: 'O resultado correto é 13',
+            C: 'O resultado correto é −7',
+            D: 'O resultado correto é −13',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        }
+      ],
+      extra: {
+        numero: 5,
+        enunciado: 'Uma conta bancária tinha saldo de −R$ 50,00 e recebeu um depósito de R$ 30,00. Qual é o novo saldo?',
+        alternativas: { A: '−R$ 80,00', B: 'R$ 20,00', C: '−R$ 20,00', D: 'R$ 80,00', E: 'Não sei' },
+        gabarito: 'C'
+      }
     }
   ];
 
