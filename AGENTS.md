@@ -78,6 +78,15 @@ Gabarito: 1-B, 2-B, 3-A, 4-B, 5-B.
 
 Gabarito: 1-B, 2-C, 3-A, 4-B, 5-B.
 
+## Questões aprovadas: habilidade 4: somar e subtrair frações com denominadores diferentes
+1. Quanto é 1/2 + 1/4? A) 2/6  B) 3/4  C) 2/4  D) 1/6  E) Não sei
+2. João bebeu 2/3 de uma garrafa de suco pela manhã e 1/6 à tarde. Que fração da garrafa ele bebeu ao todo? A) 3/9  B) 3/6  C) 5/6  D) 1/2  E) Não sei
+3. Quanto é 3/4 − 1/8? A) 2/4  B) 5/8  C) 2/8  D) 1/2  E) Não sei
+4. Maria fez a conta 2/5 + 1/3 = 3/8. O que está correto dizer? A) Maria acertou a conta  B) O resultado correto é 11/15  C) O resultado correto é 3/15  D) O resultado correto é 2/15  E) Não sei
+5 (extra). De um bolo inteiro, Ana comeu 1/2 e Pedro comeu 1/3. Que fração do bolo sobrou? A) 5/6  B) 1/6  C) 2/5  D) 1/5  E) Não sei
+
+Gabarito: 1-B, 2-C, 3-B, 4-B, 5-B.
+
 ## Diversidade das perguntas
 Variar os tipos para obter mais informação: cálculo direto, problema do cotidiano, comparação, achar o erro e interpretação. Cada alternativa errada deve indicar um possível erro.
 

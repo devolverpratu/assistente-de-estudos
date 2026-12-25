@@ -102,6 +102,21 @@
       )
     );
 
+    const hab4 = Array.isArray(RegrasDiagnostico.HABILIDADES)
+      ? RegrasDiagnostico.HABILIDADES.find((h) => h.numero === 4)
+      : null;
+    const gabaritoEsperadoH4 = ['B', 'C', 'B', 'B'];
+    testar(
+      'Habilidade 4 (frações com denominadores diferentes) possui 4 questões principais e 1 extra com gabarito aprovado (1-B, 2-C, 3-B, 4-B, 5-B)',
+      Boolean(
+        hab4 &&
+        hab4.questoes.length === 4 &&
+        hab4.questoes.every((q, i) => q.gabarito === gabaritoEsperadoH4[i]) &&
+        hab4.extra &&
+        hab4.extra.gabarito === 'B'
+      )
+    );
+
     document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
   </script>
 </body>

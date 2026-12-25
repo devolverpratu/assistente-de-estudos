@@ -70,8 +70,6 @@
     };
   }
 
-  return {
-    avaliarHabilidade,
   const HABILIDADES = [
     {
       numero: 1,
@@ -190,6 +188,48 @@
         numero: 5,
         enunciado: 'Fita de 6 m em pedaços de 0,5 m. Quantos?',
         alternativas: { A: '3', B: '12', C: '1,2', D: '5,5', E: 'Não sei' },
+        gabarito: 'B'
+      }
+    },
+    {
+      numero: 4,
+      nome: 'Habilidade 4: Somar e subtrair frações com denominadores diferentes',
+      questoes: [
+        {
+          numero: 1,
+          enunciado: 'Quanto é 1/2 + 1/4?',
+          alternativas: { A: '2/6', B: '3/4', C: '2/4', D: '1/6', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 2,
+          enunciado: 'João bebeu 2/3 de uma garrafa de suco pela manhã e 1/6 à tarde. Que fração da garrafa ele bebeu ao todo?',
+          alternativas: { A: '3/9', B: '3/6', C: '5/6', D: '1/2', E: 'Não sei' },
+          gabarito: 'C'
+        },
+        {
+          numero: 3,
+          enunciado: 'Quanto é 3/4 − 1/8?',
+          alternativas: { A: '2/4', B: '5/8', C: '2/8', D: '1/2', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 4,
+          enunciado: 'Maria fez a conta 2/5 + 1/3 = 3/8. O que está correto dizer?',
+          alternativas: {
+            A: 'Maria acertou a conta',
+            B: 'O resultado correto é 11/15',
+            C: 'O resultado correto é 3/15',
+            D: 'O resultado correto é 2/15',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        }
+      ],
+      extra: {
+        numero: 5,
+        enunciado: 'De um bolo inteiro, Ana comeu 1/2 e Pedro comeu 1/3. Que fração do bolo sobrou?',
+        alternativas: { A: '5/6', B: '1/6', C: '2/5', D: '1/5', E: 'Não sei' },
         gabarito: 'B'
       }
     }
