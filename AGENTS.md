@@ -91,6 +91,6 @@ Variar os tipos para obter mais informação: cálculo direto, problema do cotid
 - Sem banco de dados agora, mas registrar cada resposta com: código inventado do aluno, data, habilidade, número da questão, alternativa marcada e se acertou, para permitir salvar no futuro.
 
 ## Situação atual
-- Feito: plano, Projeto no Claude, repositório no GitHub, mapa de habilidades, questões das habilidades 1 e 2, plano do protótipo aprovado, protótipo das habilidades 1 e 2 criado e testado pelo professor (`index.html` e `testes.html`).
-- Pendente: conferir a BNCC, criar as questões das habilidades 3 a 10, decidir se o aluno ou o professor usa primeiro, ativar a verificação em duas etapas.
+- Feito: plano, Projeto no Claude, repositório no GitHub, mapa de habilidades, questões das habilidades 1, 2 e 3, plano do protótipo e da habilidade 3 aprovados, protótipo das habilidades 1, 2 e 3 criado e testado pelo professor (`index.html` e `testes.html`).
+- Pendente: conferir a BNCC, criar as questões das habilidades 4 a 10, decidir se o aluno ou o professor usa primeiro, ativar a verificação em duas etapas.
 - Etapa futura (antes do uso por alunos): melhorar o visual (uma pergunta por vez, barra de progresso, letras grandes, bom contraste, uso no celular e mensagens encorajadoras), sempre mostrando o plano antes para o professor aprovar.

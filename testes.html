@@ -87,6 +87,21 @@
       reg.acertou === true
     );
 
+    const hab3 = Array.isArray(RegrasDiagnostico.HABILIDADES)
+      ? RegrasDiagnostico.HABILIDADES.find((h) => h.numero === 3)
+      : null;
+    const gabaritoEsperadoH3 = ['B', 'C', 'A', 'B'];
+    testar(
+      'Habilidade 3 (números decimais) possui 4 questões principais e 1 extra com gabarito aprovado (1-B, 2-C, 3-A, 4-B, 5-B)',
+      Boolean(
+        hab3 &&
+        hab3.questoes.length === 4 &&
+        hab3.questoes.every((q, i) => q.gabarito === gabaritoEsperadoH3[i]) &&
+        hab3.extra &&
+        hab3.extra.gabarito === 'B'
+      )
+    );
+
     document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
   </script>
 </body>
