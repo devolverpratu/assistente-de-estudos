@@ -6,19 +6,21 @@
   <title>Assistente de Estudos — Matemática</title>
   <style>
     :root {
-      --primaria: #4F46E5;
-      --primaria-escura: #4338CA;
-      --primaria-clara: #EEF2FF;
+      --primaria: #F97316;
+      --primaria-escura: #EA580C;
+      --primaria-clara: #FFF7ED;
+      --azul-escola: #0F295C;
+      --azul-escola-claro: #1E3A8A;
       --sucesso: #10B981;
       --sucesso-clara: #D1FAE5;
       --sucesso-texto: #065F46;
-      --alerta: #F59E0B;
+      --alerta: #FACC15;
       --alerta-clara: #FEF3C7;
       --alerta-texto: #92400E;
       --perigo: #EF4444;
       --perigo-clara: #FEE2E2;
       --perigo-texto: #991B1B;
-      --fundo: #F8FAFC;
+      --fundo: #0F295C;
       --cartao: #FFFFFF;
       --texto: #0F172A;
       --texto-suave: #475569;
@@ -29,7 +31,8 @@
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: var(--fundo);
+      background: linear-gradient(135deg, var(--azul-escola) 0%, var(--azul-escola-claro) 100%);
+      min-height: 100vh;
       color: var(--texto);
       margin: 0;
       padding: 16px;
@@ -115,7 +118,7 @@
     .barra-preenchimento {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--primaria), var(--sucesso));
+      background: linear-gradient(90deg, var(--primaria), var(--alerta));
       border-radius: 999px;
       transition: width 0.3s ease;
     }
@@ -541,7 +544,7 @@
     function soltarFogos(pct) {
       const container = document.getElementById('fogos-container');
       if (!container) return;
-      const cores = ['#4F46E5', '#10B981', '#F59E0B', '#EC4899', '#3B82F6'];
+      const cores = ['#F97316', '#FACC15', '#1E3A8A', '#10B981', '#FB923C'];
       for (let i = 0; i < 14; i++) {
         const faisca = document.createElement('span');
         faisca.className = 'faisca';
