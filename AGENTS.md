@@ -15,7 +15,7 @@ Você constrói e testa o app. O planejamento e a revisão do conteúdo são fei
 1. Responda em português simples, um passo por vez, e diga como conferir se deu certo.
 2. Antes de criar ou alterar código, explique o plano e espere o OK.
 3. Nunca peça nem use dados reais de alunos. Use apenas códigos inventados (A-001).
-4. Para todo bug: reproduza, crie um teste, corrija, rode todos os testes e registre no BUGS.md (o que houve, causa e teste).
+4. Para todo bug: reproduza, crie um teste, corrija, rode todos os testes e registre no BUGS.md (o que houve, causa e teste). Todo bug corrigido ganha um teste de regressão; nenhum teste é apagado ou enfraquecido para passar; rodar tudo antes de encerrar a etapa e conferir o resultado no GitHub depois do push.
 5. O app usado por alunos não pode chamar a API do Gemini (os termos proíbem uso com menores de 18 anos).
 6. Nunca grave senhas ou chaves de API no código nem no GitHub.
 7. No fim de cada conversa, resuma: o que foi feito, decisões e próximo passo.

@@ -1,0 +1,26 @@
+name: Testes de Regressão
+
+on:
+  push:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Rodar testes das regras
+        run: node regras.test.js
+
+      - name: Instalar Playwright
+        run: npm install --no-save playwright && npx playwright install chromium
+
+      - name: Rodar teste de tela
+        run: node tela.test.js
