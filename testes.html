@@ -117,6 +117,21 @@
       )
     );
 
+    const hab5 = Array.isArray(RegrasDiagnostico.HABILIDADES)
+      ? RegrasDiagnostico.HABILIDADES.find((h) => h.numero === 5)
+      : null;
+    const gabaritoEsperadoH5 = ['B', 'C', 'A', 'B'];
+    testar(
+      'Habilidade 5 (porcentagens, aumentos e descontos) possui 4 questões principais e 1 extra com gabarito aprovado (1-B, 2-C, 3-A, 4-B, 5-C)',
+      Boolean(
+        hab5 &&
+        hab5.questoes.length === 4 &&
+        hab5.questoes.every((q, i) => q.gabarito === gabaritoEsperadoH5[i]) &&
+        hab5.extra &&
+        hab5.extra.gabarito === 'C'
+      )
+    );
+
     document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
   </script>
 </body>

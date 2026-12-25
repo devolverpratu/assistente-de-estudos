@@ -87,6 +87,15 @@ Gabarito: 1-B, 2-C, 3-A, 4-B, 5-B.
 
 Gabarito: 1-B, 2-C, 3-B, 4-B, 5-B.
 
+## Questões aprovadas: habilidade 5: porcentagens, aumentos e descontos
+1. Quanto é 25% de 200? A) 25  B) 50  C) 80  D) 175  E) Não sei
+2. Uma mochila custava R$ 120,00 e teve um desconto de 10%. Qual é o novo preço? A) R$ 12,00  B) R$ 110,00  C) R$ 108,00  D) R$ 132,00  E) Não sei
+3. O salário de Carlos era R$ 1.000,00 e aumentou 20%. Quanto ele passou a receber? A) R$ 1.200,00  B) R$ 200,00  C) R$ 1.020,00  D) R$ 800,00  E) Não sei
+4. Em uma turma de 40 alunos, 50% gostam de futebol. Ana disse que isso equivale a 10 alunos. O que está correto dizer? A) Ana acertou  B) O correto é 20 alunos  C) O correto é 5 alunos  D) O correto é 30 alunos  E) Não sei
+5 (extra). De um total de 80 páginas de um livro, Lucas já leu 3/4. Que porcentagem do livro ele já leu? A) 25%  B) 34%  C) 75%  D) 60%  E) Não sei
+
+Gabarito: 1-B, 2-C, 3-A, 4-B, 5-C.
+
 ## Diversidade das perguntas
 Variar os tipos para obter mais informação: cálculo direto, problema do cotidiano, comparação, achar o erro e interpretação. Cada alternativa errada deve indicar um possível erro.
 
