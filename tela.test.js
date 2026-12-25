@@ -12,9 +12,9 @@ const { chromium } = require('playwright');
   const fileUrl = 'file://' + path.resolve(__dirname, 'index.html').replace(/\\/g, '/');
   await page.goto(fileUrl);
 
-  async function simularAluno(materia, codigo, totalQuestoes) {
+  async function simularAluno(materia, ano, totalQuestoes) {
     await page.selectOption('#seletor-materia', materia);
-    await page.fill('#codigo-aluno', codigo);
+    await page.selectOption('#ano-aluno', ano);
     await page.fill('#pin-aluno', '1234');
     await page.click('#btn-iniciar');
 
@@ -47,9 +47,9 @@ const { chromium } = require('playwright');
   }
 
   // Simula um aluno fazendo as 3 matérias completas
-  await simularAluno('matematica', 'A-001', 40);
-  await simularAluno('portugues', 'A-002', 20);
-  await simularAluno('historia', 'A-003', 20);
+  await simularAluno('matematica', '8º ano', 40);
+  await simularAluno('portugues', '7º ano', 20);
+  await simularAluno('historia', '6º ano', 20);
 
   assert.strictEqual(errosConsole.length, 0, 'Não deve haver erros de JavaScript: ' + errosConsole.join('; '));
 

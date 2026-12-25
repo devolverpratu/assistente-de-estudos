@@ -346,8 +346,13 @@
       </div>
 
       <div class="campo-grupo">
-        <label class="titulo-campo" for="codigo-aluno">Código do aluno (inventado)</label>
-        <input id="codigo-aluno" type="text" placeholder="Ex: A-001">
+        <label class="titulo-campo" for="ano-aluno">Ano escolar</label>
+        <select id="ano-aluno" style="width: 100%; padding: 14px 16px; font-size: 1.05rem; border: 2px solid var(--borda); border-radius: 12px; background: #fff;">
+          <option value="5º ano">5º ano</option>
+          <option value="6º ano">6º ano</option>
+          <option value="7º ano">7º ano</option>
+          <option value="8º ano" selected>8º ano</option>
+        </select>
       </div>
 
       <div class="campo-grupo">
@@ -555,19 +560,15 @@
     }
 
     document.getElementById('btn-iniciar').addEventListener('click', () => {
-      const codigo = document.getElementById('codigo-aluno').value.trim();
+      const ano = document.getElementById('ano-aluno').value;
       const pin = document.getElementById('pin-aluno').value.trim();
       const erroInicio = document.getElementById('erro-inicio');
-      if (!codigo) {
-        erroInicio.textContent = 'Digite um código inventado para o aluno (ex: A-001).';
-        erroInicio.classList.remove('escondido');
-        return;
-      }
       if (!/^\d{4}$/.test(pin)) {
         erroInicio.textContent = 'Digite um PIN numérico de 4 dígitos (ex: 1234).';
         erroInicio.classList.remove('escondido');
         return;
       }
+      const codigo = `${ano} (PIN ${pin})`;
       erroInicio.classList.add('escondido');
       const materiaEscolhida = document.getElementById('seletor-materia').value;
       carregarMateria(materiaEscolhida);
@@ -813,7 +814,6 @@
     }
 
     document.getElementById('btn-nova-prova').addEventListener('click', () => {
-      document.getElementById('codigo-aluno').value = '';
       document.getElementById('pin-aluno').value = '';
       mostrarSecao('tela-inicio');
     });
