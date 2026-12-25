@@ -733,6 +733,14 @@
 
     async function salvarNoSupabase(registros) {
       if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      const payload = registros.map((r) => ({
+        codigo_aluno: r.codigoAluno,
+        data: r.data,
+        habilidade: r.habilidade,
+        numero_questao: r.numeroQuestao,
+        alternativa_marcada: r.alternativaMarcada,
+        acertou: r.acertou
+      }));
       try {
         await fetch(`${SUPABASE_URL}/rest/v1/respostas`, {
           method: 'POST',
@@ -742,7 +750,7 @@
             Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
             Prefer: 'return=minimal'
           },
-          body: JSON.stringify(registros)
+          body: JSON.stringify(payload)
         });
       } catch (e) {
         console.warn('Não foi possível salvar no Supabase:', e);
