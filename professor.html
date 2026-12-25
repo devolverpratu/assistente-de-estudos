@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel do Professor — Assistente de Estudos</title>
+  <style>
+    :root {
+      --primaria: #F97316;
+      --primaria-escura: #EA580C;
+      --azul-escola: #0F295C;
+      --azul-escola-claro: #1E3A8A;
+      --sucesso-clara: #D1FAE5;
+      --sucesso-texto: #065F46;
+      --perigo-clara: #FEE2E2;
+      --perigo-texto: #991B1B;
+      --fundo: #0F295C;
+      --cartao: #FFFFFF;
+      --texto: #0F172A;
+      --texto-suave: #475569;
+      --borda: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--azul-escola) 0%, var(--azul-escola-claro) 100%);
+      min-height: 100vh;
+      color: var(--texto);
+      margin: 0;
+      padding: 16px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background: var(--cartao);
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    }
+    .escondido { display: none !important; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .subtitulo { color: var(--texto-suave); margin: 0 0 20px; }
+    .campo { margin-bottom: 14px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 2px solid var(--borda);
+      border-radius: 10px;
+    }
+    button {
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: var(--primaria);
+      color: #fff;
+    }
+    button:hover { background: var(--primaria-escura); }
+    .btn-secundario { background: var(--borda); color: var(--texto); }
+    .erro {
+      background: var(--perigo-clara);
+      color: var(--perigo-texto);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .topo-painel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--borda);
+      text-align: left;
+    }
+    th { background: #F8FAFC; color: var(--texto-suave); }
+    .badge-ok { background: var(--sucesso-clara); color: var(--sucesso-texto); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+    .badge-erro { background: var(--perigo-clara); color: var(--perigo-texto); padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- LOGIN DO PROFESSOR -->
+    <section id="tela-login">
+      <h1>Painel do Professor</h1>
+      <p class="subtitulo">Entre com seu e-mail e senha cadastrados no Supabase para ver os resultados.</p>
+
+      <div class="campo">
+        <label for="email">E-mail</label>
+        <input id="email" type="email" placeholder="professor@escola.com">
+      </div>
+      <div class="campo">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" placeholder="Sua senha">
+      </div>
+
+      <div id="erro-login" class="erro escondido"></div>
+      <button id="btn-entrar" type="button">Entrar</button>
+    </section>
+
+    <!-- PAINEL DE RESULTADOS -->
+    <section id="tela-painel" class="escondido">
+      <div class="topo-painel">
+        <div>
+          <h1>Resultados da Turma</h1>
+          <p class="subtitulo" style="margin:0;">Dados salvos em tempo real no Supabase</p>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btn-atualizar" type="button">Atualizar</button>
+          <button id="btn-sair" type="button" class="btn-secundario">Sair</button>
+        </div>
+      </div>
+
+      <div class="campo" style="max-width: 300px;">
+        <label for="filtro-aluno">Filtrar por código do aluno</label>
+        <input id="filtro-aluno" type="text" placeholder="Ex: A-001">
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Aluno</th>
+            <th>Habilidade</th>
+            <th>Questão</th>
+            <th>Marcada</th>
+            <th>Resultado</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-dados"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://dctoslaxdierfimflrvf.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_ugbTGqEvUVEvw6OS_Y3IEQ_6L0qN-fD';
+    let tokenAcesso = '';
+    let todosRegistros = [];
+
+    document.getElementById('btn-entrar').addEventListener('click', async () => {
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('senha').value;
+      const erroEl = document.getElementById('erro-login');
+      erroEl.classList.add('escondido');
+
+      try {
+        const resp = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY
+          },
+          body: JSON.stringify({ email, password })
+        });
+        const dados = await resp.json();
+        if (!resp.ok || !dados.access_token) {
+          erroEl.textContent = 'E-mail ou senha inválidos.';
+          erroEl.classList.remove('escondido');
+          return;
+        }
+        tokenAcesso = dados.access_token;
+        document.getElementById('tela-login').classList.add('escondido');
+        document.getElementById('tela-painel').classList.remove('escondido');
+        carregarDados();
+      } catch (e) {
+        erroEl.textContent = 'Erro ao conectar com o Supabase.';
+        erroEl.classList.remove('escondido');
+      }
+    });
+
+    async function carregarDados() {
+      const resp = await fetch(`${SUPABASE_URL}/rest/v1/respostas?select=*&order=criado_em.desc`, {
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: `Bearer ${tokenAcesso}`
+        }
+      });
+      if (resp.ok) {
+        todosRegistros = await resp.json();
+        renderizarTabela();
+      }
+    }
+
+    function renderizarTabela() {
+      const filtro = document.getElementById('filtro-aluno').value.trim().toLowerCase();
+      const tbody = document.getElementById('tabela-dados');
+      tbody.innerHTML = '';
+
+      const filtrados = todosRegistros.filter((r) =>
+        !filtro || (r.codigo_aluno && r.codigo_aluno.toLowerCase().includes(filtro))
+      );
+
+      filtrados.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${r.data}</td>
+          <td><strong>${r.codigo_aluno}</strong></td>
+          <td>Habilidade ${r.habilidade}</td>
+          <td>Questão ${r.numero_questao}</td>
+          <td>${r.alternativa_marcada}</td>
+          <td><span class="${r.acertou ? 'badge-ok' : 'badge-erro'}">${r.acertou ? 'Acertou' : 'Errou'}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('filtro-aluno').addEventListener('input', renderizarTabela);
+    document.getElementById('btn-atualizar').addEventListener('click', carregarDados);
+    document.getElementById('btn-sair').addEventListener('click', () => {
+      tokenAcesso = '';
+      document.getElementById('senha').value = '';
+      document.getElementById('tela-painel').classList.add('escondido');
+      document.getElementById('tela-login').classList.remove('escondido');
+    });
+  </script>
+</body>
+</html>
