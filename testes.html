@@ -147,6 +147,29 @@
       )
     );
 
+    const gabaritosFinais = {
+      7: { principais: ['B', 'A', 'B', 'C'], extra: 'B' },
+      8: { principais: ['B', 'C', 'A', 'B'], extra: 'C' },
+      9: { principais: ['B', 'A', 'C', 'B'], extra: 'B' },
+      10: { principais: ['B', 'C', 'A', 'B'], extra: 'C' }
+    };
+    [7, 8, 9, 10].forEach((num) => {
+      const hab = Array.isArray(RegrasDiagnostico.HABILIDADES)
+        ? RegrasDiagnostico.HABILIDADES.find((h) => h.numero === num)
+        : null;
+      const esp = gabaritosFinais[num];
+      testar(
+        `Habilidade ${num} possui 4 questões principais e 1 extra com gabarito aprovado`,
+        Boolean(
+          hab &&
+          hab.questoes.length === 4 &&
+          hab.questoes.every((q, i) => q.gabarito === esp.principais[i]) &&
+          hab.extra &&
+          hab.extra.gabarito === esp.extra
+        )
+      );
+    });
+
     document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
   </script>
 </body>

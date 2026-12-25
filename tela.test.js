@@ -15,9 +15,9 @@ const { chromium } = require('playwright');
   // 1. Preencher código inventado do aluno
   await page.fill('#codigo-aluno', 'A-001');
 
-  // 2. Responder todas as questões principais (habilidades 1 a 6)
+  // 2. Responder todas as questões principais (habilidades 1 a 10)
   // Marca a alternativa A em todas para ir direto ao relatório (sem cair na tela extra)
-  for (const hab of [1, 2, 3, 4, 5, 6]) {
+  for (const hab of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
     for (const q of [1, 2, 3, 4]) {
       await page.check(`input[name="resp-h${hab}-q${q}"][value="A"]`);
     }

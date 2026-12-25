@@ -316,6 +316,180 @@
         alternativas: { A: '−R$ 80,00', B: 'R$ 20,00', C: '−R$ 20,00', D: 'R$ 80,00', E: 'Não sei' },
         gabarito: 'C'
       }
+    },
+    {
+      numero: 7,
+      nome: 'Habilidade 7: Problemas de proporcionalidade',
+      questoes: [
+        {
+          numero: 1,
+          enunciado: 'Se 3 cadernos custam R$ 24,00, quanto custarão 5 cadernos iguais a esses?',
+          alternativas: { A: 'R$ 26,00', B: 'R$ 40,00', C: 'R$ 32,00', D: 'R$ 120,00', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 2,
+          enunciado: 'Para fazer um bolo que serve 6 pessoas, Ana usa 2 xícaras de farinha. Quantas xícaras de farinha ela precisará para fazer um bolo para 15 pessoas?',
+          alternativas: { A: '5 xícaras', B: '11 xícaras', C: '4 xícaras', D: '3 xícaras', E: 'Não sei' },
+          gabarito: 'A'
+        },
+        {
+          numero: 3,
+          enunciado: 'Um carro a 60 km/h faz uma viagem em 4 horas. Lucas disse que, se o carro dobrar a velocidade para 120 km/h, a viagem levará 8 horas. O que está correto dizer?',
+          alternativas: {
+            A: 'Lucas acertou',
+            B: 'O correto é 2 horas',
+            C: 'O correto é 6 horas',
+            D: 'O correto é 1 hora',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        },
+        {
+          numero: 4,
+          enunciado: 'Em uma loja, 4 pacotes de biscoito custam R$ 12,00. Em outra loja, 6 pacotes do mesmo biscoito custam R$ 15,00. Qual opção tem o menor preço por pacote?',
+          alternativas: {
+            A: 'A primeira loja (R$ 3,00)',
+            B: 'Mesmo preço',
+            C: 'A segunda loja (R$ 2,50)',
+            D: 'A segunda loja (R$ 3,00)',
+            E: 'Não sei'
+          },
+          gabarito: 'C'
+        }
+      ],
+      extra: {
+        numero: 5,
+        enunciado: 'Duas torneiras iguais enchem um tanque em 6 horas. Se ligarmos 3 torneiras iguais a essas, em quanto tempo o tanque ficará cheio?',
+        alternativas: { A: '9 horas', B: '4 horas', C: '3 horas', D: '7 horas', E: 'Não sei' },
+        gabarito: 'B'
+      }
+    },
+    {
+      numero: 8,
+      nome: 'Habilidade 8: Expressões algébricas e equações do 1º grau',
+      questoes: [
+        {
+          numero: 1,
+          enunciado: 'Se x = 4, qual é o valor de 3x + 5?',
+          alternativas: { A: '12', B: '17', C: '39', D: '27', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 2,
+          enunciado: 'Qual é o valor de x na equação 2x + 6 = 14?',
+          alternativas: { A: '10', B: '20', C: '4', D: '8', E: 'Não sei' },
+          gabarito: 'C'
+        },
+        {
+          numero: 3,
+          enunciado: 'Pensei em um número, multipliquei por 3 e somei 2, obtendo 20. Em que número pensei?',
+          alternativas: { A: '6', B: '22', C: '15', D: '54', E: 'Não sei' },
+          gabarito: 'A'
+        },
+        {
+          numero: 4,
+          enunciado: 'Ana resolveu a equação x − 5 = 12 e encontrou x = 7. O que está correto dizer?',
+          alternativas: {
+            A: 'Ana acertou',
+            B: 'O correto é x = 17',
+            C: 'O correto é x = −7',
+            D: 'O correto é x = 60',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        }
+      ],
+      extra: {
+        numero: 5,
+        enunciado: 'Um retângulo tem comprimento x + 3 e largura x. Se x = 5, qual é o perímetro (soma de todos os lados) desse retângulo?',
+        alternativas: { A: '13', B: '40', C: '26', D: '16', E: 'Não sei' },
+        gabarito: 'C'
+      }
+    },
+    {
+      numero: 9,
+      nome: 'Habilidade 9: Perímetro e área de figuras planas',
+      questoes: [
+        {
+          numero: 1,
+          enunciado: 'Um terreno retangular mede 12 m de comprimento por 8 m de largura. Quantos metros de cerca são necessários para dar uma volta completa nele?',
+          alternativas: { A: '20 m', B: '40 m', C: '96 m', D: '48 m', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 2,
+          enunciado: 'Qual é a área de uma sala retangular de 6 m por 4,5 m?',
+          alternativas: { A: '27 m²', B: '21 m²', C: '10,5 m²', D: '24,5 m²', E: 'Não sei' },
+          gabarito: 'A'
+        },
+        {
+          numero: 3,
+          enunciado: 'Um triângulo tem base 10 cm e altura 6 cm. Qual é a sua área?',
+          alternativas: { A: '60 cm²', B: '16 cm²', C: '30 cm²', D: '32 cm²', E: 'Não sei' },
+          gabarito: 'C'
+        },
+        {
+          numero: 4,
+          enunciado: 'Pedro disse que um quadrado de lado 5 cm tem perímetro 25 cm e área 20 cm². O que está correto dizer?',
+          alternativas: {
+            A: 'Pedro acertou',
+            B: 'Ele trocou: o perímetro é 20 cm e a área é 25 cm²',
+            C: 'Os dois valem 20',
+            D: 'Os dois valem 25',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        }
+      ],
+      extra: {
+        numero: 5,
+        enunciado: 'De uma folha retangular de 10 cm por 8 cm, recortou-se um quadrado de lado 4 cm. Qual é a área que sobrou?',
+        alternativas: { A: '80 cm²', B: '64 cm²', C: '76 cm²', D: '16 cm²', E: 'Não sei' },
+        gabarito: 'B'
+      }
+    },
+    {
+      numero: 10,
+      nome: 'Habilidade 10: Potências e raízes',
+      questoes: [
+        {
+          numero: 1,
+          enunciado: 'Quanto é 2⁴?',
+          alternativas: { A: '8', B: '16', C: '6', D: '24', E: 'Não sei' },
+          gabarito: 'B'
+        },
+        {
+          numero: 2,
+          enunciado: 'Qual é o valor de √81?',
+          alternativas: { A: '40,5', B: '8', C: '9', D: '18', E: 'Não sei' },
+          gabarito: 'C'
+        },
+        {
+          numero: 3,
+          enunciado: 'Quanto é (−3)²?',
+          alternativas: { A: '9', B: '−9', C: '−6', D: '6', E: 'Não sei' },
+          gabarito: 'A'
+        },
+        {
+          numero: 4,
+          enunciado: 'Lucas calculou 3² = 6 e √16 = 8. O que está correto dizer?',
+          alternativas: {
+            A: 'Lucas acertou',
+            B: 'O correto é 3² = 9 e √16 = 4',
+            C: 'Só 3² = 6 está errado',
+            D: 'Só √16 = 8 está errado',
+            E: 'Não sei'
+          },
+          gabarito: 'B'
+        }
+      ],
+      extra: {
+        numero: 5,
+        enunciado: 'Um jardim quadrado tem área de 49 m². Quanto mede cada lado desse jardim?',
+        alternativas: { A: '24,5 m', B: '12,25 m', C: '7 m', D: '49 m', E: 'Não sei' },
+        gabarito: 'C'
+      }
     }
   ];
 

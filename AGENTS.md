@@ -105,6 +105,42 @@ Gabarito: 1-B, 2-C, 3-A, 4-B, 5-C.
 
 Gabarito: 1-B, 2-C, 3-B, 4-B, 5-C.
 
+## Questões aprovadas: habilidade 7: problemas de proporcionalidade
+1. Se 3 cadernos custam R$ 24,00, quanto custarão 5 cadernos iguais a esses? A) R$ 26,00  B) R$ 40,00  C) R$ 32,00  D) R$ 120,00  E) Não sei
+2. Para fazer um bolo que serve 6 pessoas, Ana usa 2 xícaras de farinha. Quantas xícaras de farinha ela precisará para fazer um bolo para 15 pessoas? A) 5 xícaras  B) 11 xícaras  C) 4 xícaras  D) 3 xícaras  E) Não sei
+3. Um carro a 60 km/h faz uma viagem em 4 horas. Lucas disse que, se o carro dobrar a velocidade para 120 km/h, a viagem levará 8 horas. O que está correto dizer? A) Lucas acertou  B) O correto é 2 horas  C) O correto é 6 horas  D) O correto é 1 hora  E) Não sei
+4. Em uma loja, 4 pacotes de biscoito custam R$ 12,00. Em outra loja, 6 pacotes do mesmo biscoito custam R$ 15,00. Qual opção tem o menor preço por pacote? A) A primeira loja (R$ 3,00)  B) Mesmo preço  C) A segunda loja (R$ 2,50)  D) A segunda loja (R$ 3,00)  E) Não sei
+5 (extra). Duas torneiras iguais enchem um tanque em 6 horas. Se ligarmos 3 torneiras iguais a essas, em quanto tempo o tanque ficará cheio? A) 9 horas  B) 4 horas  C) 3 horas  D) 7 horas  E) Não sei
+
+Gabarito: 1-B, 2-A, 3-B, 4-C, 5-B.
+
+## Questões aprovadas: habilidade 8: expressões algébricas e equações do 1º grau
+1. Se x = 4, qual é o valor de 3x + 5? A) 12  B) 17  C) 39  D) 27  E) Não sei
+2. Qual é o valor de x na equação 2x + 6 = 14? A) 10  B) 20  C) 4  D) 8  E) Não sei
+3. Pensei em um número, multipliquei por 3 e somei 2, obtendo 20. Em que número pensei? A) 6  B) 22  C) 15  D) 54  E) Não sei
+4. Ana resolveu a equação x − 5 = 12 e encontrou x = 7. O que está correto dizer? A) Ana acertou  B) O correto é x = 17  C) O correto é x = −7  D) O correto é x = 60  E) Não sei
+5 (extra). Um retângulo tem comprimento x + 3 e largura x. Se x = 5, qual é o perímetro (soma de todos os lados) desse retângulo? A) 13  B) 40  C) 26  D) 16  E) Não sei
+
+Gabarito: 1-B, 2-C, 3-A, 4-B, 5-C.
+
+## Questões aprovadas: habilidade 9: perímetro e área de figuras planas
+1. Um terreno retangular mede 12 m de comprimento por 8 m de largura. Quantos metros de cerca são necessários para dar uma volta completa nele? A) 20 m  B) 40 m  C) 96 m  D) 48 m  E) Não sei
+2. Qual é a área de uma sala retangular de 6 m por 4,5 m? A) 27 m²  B) 21 m²  C) 10,5 m²  D) 24,5 m²  E) Não sei
+3. Um triângulo tem base 10 cm e altura 6 cm. Qual é a sua área? A) 60 cm²  B) 16 cm²  C) 30 cm²  D) 32 cm²  E) Não sei
+4. Pedro disse que um quadrado de lado 5 cm tem perímetro 25 cm e área 20 cm². O que está correto dizer? A) Pedro acertou  B) Ele trocou: o perímetro é 20 cm e a área é 25 cm²  C) Os dois valem 20  D) Os dois valem 25  E) Não sei
+5 (extra). De uma folha retangular de 10 cm por 8 cm, recortou-se um quadrado de lado 4 cm. Qual é a área que sobrou? A) 80 cm²  B) 64 cm²  C) 76 cm²  D) 16 cm²  E) Não sei
+
+Gabarito: 1-B, 2-A, 3-C, 4-B, 5-B.
+
+## Questões aprovadas: habilidade 10: potências e raízes
+1. Quanto é 2⁴? A) 8  B) 16  C) 6  D) 24  E) Não sei
+2. Qual é o valor de √81? A) 40,5  B) 8  C) 9  D) 18  E) Não sei
+3. Quanto é (−3)²? A) 9  B) −9  C) −6  D) 6  E) Não sei
+4. Lucas calculou 3² = 6 e √16 = 8. O que está correto dizer? A) Lucas acertou  B) O correto é 3² = 9 e √16 = 4  C) Só 3² = 6 está errado  D) Só √16 = 8 está errado  E) Não sei
+5 (extra). Um jardim quadrado tem área de 49 m². Quanto mede cada lado desse jardim? A) 24,5 m  B) 12,25 m  C) 7 m  D) 49 m  E) Não sei
+
+Gabarito: 1-B, 2-C, 3-A, 4-B, 5-C.
+
 ## Diversidade das perguntas
 Variar os tipos para obter mais informação: cálculo direto, problema do cotidiano, comparação, achar o erro e interpretação. Cada alternativa errada deve indicar um possível erro.
 
@@ -118,6 +154,6 @@ Variar os tipos para obter mais informação: cálculo direto, problema do cotid
 - Sem banco de dados agora, mas registrar cada resposta com: código inventado do aluno, data, habilidade, número da questão, alternativa marcada e se acertou, para permitir salvar no futuro.
 
 ## Situação atual
-- Feito: plano, Projeto no Claude, repositório no GitHub, mapa de habilidades, questões das habilidades 1, 2 e 3, plano do protótipo e da habilidade 3 aprovados, protótipo das habilidades 1, 2 e 3 criado e testado pelo professor (`index.html` e `testes.html`).
-- Pendente: conferir a BNCC, criar as questões das habilidades 4 a 10, decidir se o aluno ou o professor usa primeiro, ativar a verificação em duas etapas.
+- Feito: plano, Projeto no Claude, repositório no GitHub, mapa de habilidades, todas as questões das habilidades 1 a 10 aprovadas e incluídas no protótipo (`index.html`, `regras.js`), testes de regressão com GitHub Actions (`regras.test.js`, `tela.test.js`, `testes.html`).
+- Pendente: conferir a BNCC, decidir se o aluno ou o professor usa primeiro, ativar a verificação em duas etapas.
 - Etapa futura (antes do uso por alunos): melhorar o visual (uma pergunta por vez, barra de progresso, letras grandes, bom contraste, uso no celular e mensagens encorajadoras), sempre mostrando o plano antes para o professor aprovar.
