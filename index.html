@@ -426,14 +426,53 @@
   <script>
     let HABILIDADES = RegrasDiagnostico.HABILIDADES;
     let listaQuestoes = [];
+    function embaralharArray(arr) {
+      const copia = arr.slice();
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function embaralharAlternativas(q) {
+      const letras = ['A', 'B', 'C', 'D'];
+      const textoCorreto = q.alternativas[q.gabarito];
+      const textosEmbaralhados = embaralharArray(letras.map((l) => q.alternativas[l]));
+      const novasAlternativas = {};
+      let novoGabarito = q.gabarito;
+
+      letras.forEach((letra, idx) => {
+        novasAlternativas[letra] = textosEmbaralhados[idx];
+        if (textosEmbaralhados[idx] === textoCorreto) {
+          novoGabarito = letra;
+        }
+      });
+      novasAlternativas.E = q.alternativas.E || 'Não sei';
+
+      return {
+        numero: q.numero,
+        enunciado: q.enunciado,
+        alternativas: novasAlternativas,
+        gabarito: novoGabarito
+      };
+    }
+
     function carregarMateria(chaveMateria) {
-      HABILIDADES = (RegrasDiagnostico.MATERIAS && RegrasDiagnostico.MATERIAS[chaveMateria]) || RegrasDiagnostico.HABILIDADES;
+      const base = (RegrasDiagnostico.MATERIAS && RegrasDiagnostico.MATERIAS[chaveMateria]) || RegrasDiagnostico.HABILIDADES;
+      HABILIDADES = base.map((hab) => ({
+        numero: hab.numero,
+        nome: hab.nome,
+        questoes: hab.questoes.map(embaralharAlternativas),
+        extra: embaralharAlternativas(hab.extra)
+      }));
       listaQuestoes = [];
       HABILIDADES.forEach((hab) => {
         hab.questoes.forEach((q) => {
           listaQuestoes.push({ hab, q });
         });
       });
+      listaQuestoes = embaralharArray(listaQuestoes);
     }
     carregarMateria('matematica');
 
