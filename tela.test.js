@@ -12,29 +12,27 @@ const { chromium } = require('playwright');
   const fileUrl = 'file://' + path.resolve(__dirname, 'index.html').replace(/\\/g, '/');
   await page.goto(fileUrl);
 
-  // 1. Preencher código inventado do aluno
+  // 1. Preencher código inventado do aluno e iniciar
   await page.fill('#codigo-aluno', 'A-001');
+  await page.click('#btn-iniciar');
 
-  // 2. Responder todas as questões principais (habilidades 1 a 10)
-  // Marca a alternativa A em todas para ir direto ao relatório (sem cair na tela extra)
-  for (const hab of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
-    for (const q of [1, 2, 3, 4]) {
-      await page.check(`input[name="resp-h${hab}-q${q}"][value="A"]`);
-    }
+  // 2. Responder todas as 40 questões principais (10 habilidades x 4 questões)
+  // Marca a alternativa A em cada tela e avança
+  for (let i = 0; i < 40; i++) {
+    await page.check('input[name="alternativa-atual"][value="A"]');
+    await page.click('#btn-proxima');
   }
 
-  // 3. Finalizar e ver relatório
-  await page.click('#btn-finalizar');
-
+  // 3. Conferir que o relatório ficou visível
   const relatorioVisivel = await page.isVisible('#tela-relatorio');
   assert.strictEqual(relatorioVisivel, true, 'A tela de relatório deve ficar visível após finalizar a prova');
 
   // 4. Começar nova avaliação
   await page.click('#btn-nova-prova');
 
-  const provaVisivel = await page.isVisible('#tela-prova');
+  const inicioVisivel = await page.isVisible('#tela-inicio');
   const relatorioEscondido = await page.isHidden('#tela-relatorio');
-  assert.strictEqual(provaVisivel, true, 'A tela da prova deve ficar visível ao começar nova avaliação');
+  assert.strictEqual(inicioVisivel, true, 'A tela inicial deve ficar visível ao começar nova avaliação');
   assert.strictEqual(relatorioEscondido, true, 'A tela de relatório deve ficar escondida ao começar nova avaliação');
 
   assert.strictEqual(errosConsole.length, 0, 'Não deve haver erros de JavaScript na página: ' + errosConsole.join('; '));

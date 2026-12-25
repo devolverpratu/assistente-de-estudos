@@ -3,181 +3,394 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Assistente de Estudos de Matemática — Protótipo</title>
+  <title>Assistente de Estudos — Matemática</title>
   <style>
+    :root {
+      --primaria: #4F46E5;
+      --primaria-escura: #4338CA;
+      --primaria-clara: #EEF2FF;
+      --sucesso: #10B981;
+      --sucesso-clara: #D1FAE5;
+      --sucesso-texto: #065F46;
+      --alerta: #F59E0B;
+      --alerta-clara: #FEF3C7;
+      --alerta-texto: #92400E;
+      --perigo: #EF4444;
+      --perigo-clara: #FEE2E2;
+      --perigo-texto: #991B1B;
+      --fundo: #F8FAFC;
+      --cartao: #FFFFFF;
+      --texto: #0F172A;
+      --texto-suave: #475569;
+      --borda: #E2E8F0;
+    }
+
     * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background-color: #f4f6f8;
-      color: #222;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--fundo);
+      color: var(--texto);
       margin: 0;
-      padding: 24px;
+      padding: 16px;
       line-height: 1.5;
     }
+
     .container {
-      max-width: 760px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 28px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      max-width: 680px;
+      margin: 16px auto;
+      background: var(--cartao);
+      padding: 24px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--borda);
     }
+
     h1 {
-      margin-top: 0;
       font-size: 1.5rem;
-      color: #1a365d;
+      margin: 0 0 6px;
+      color: var(--texto);
     }
+
     h2 {
-      font-size: 1.2rem;
-      color: #2b4c7e;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 6px;
-      margin-top: 24px;
+      font-size: 1.25rem;
+      margin: 0 0 12px;
+      color: var(--texto);
     }
-    .aviso {
-      background: #edf2f7;
-      padding: 12px 16px;
-      border-radius: 6px;
+
+    .subtitulo {
+      color: var(--texto-suave);
       font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin: 0 0 20px;
     }
-    label.campo {
-      display: block;
-      font-weight: bold;
+
+    .escondido { display: none !important; }
+
+    /* Barra de progresso */
+    .progresso-topo {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .fogos-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .faisca {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: estourar 0.65s ease-out forwards;
+    }
+
+    @keyframes estourar {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0.2); opacity: 0; }
+    }
+
+    .progresso-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--texto-suave);
       margin-bottom: 6px;
     }
+
+    .barra-fundo {
+      width: 100%;
+      height: 12px;
+      background: var(--borda);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .barra-preenchimento {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primaria), var(--sucesso));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Campo de código */
+    .campo-grupo {
+      margin-bottom: 20px;
+    }
+
+    label.titulo-campo {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+
     input[type="text"] {
       width: 100%;
-      max-width: 260px;
-      padding: 8px 12px;
-      font-size: 1rem;
-      border: 1px solid #cbd5e0;
-      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 1.1rem;
+      border: 2px solid var(--borda);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primaria);
+    }
+
+    /* Badge da habilidade */
+    .badge-habilidade {
+      display: inline-block;
+      background: var(--primaria-clara);
+      color: var(--primaria);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    /* Mensagem encorajadora */
+    .incentivo {
+      background: var(--sucesso-clara);
+      color: var(--sucesso-texto);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
       margin-bottom: 16px;
     }
-    .questao {
-      margin-bottom: 20px;
-      padding: 14px;
-      background: #f9fafb;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+
+    /* Questão */
+    .enunciado {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--texto);
     }
-    .questao-titulo {
-      font-weight: bold;
-      margin-bottom: 10px;
+
+    .alternativas-lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .alternativa {
-      display: block;
-      margin: 6px 0;
-      cursor: pointer;
-    }
-    .alternativa input {
-      margin-right: 8px;
-    }
-    button {
-      background-color: #2b6cb0;
-      color: #fff;
-      border: none;
-      padding: 12px 20px;
-      font-size: 1rem;
-      border-radius: 6px;
-      cursor: pointer;
-      margin-top: 12px;
-    }
-    button:hover {
-      background-color: #2c5282;
-    }
-    button.secundario {
-      background-color: #718096;
-      margin-left: 8px;
-    }
-    button.secundario:hover {
-      background-color: #4a5568;
-    }
-    .escondido {
-      display: none;
-    }
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-    .badge-consolidada { background: #c6f6d5; color: #22543d; }
-    .badge-inconclusiva { background: #fefcbf; color: #744210; }
-    .badge-reforco { background: #fed7d7; color: #822727; }
-    .sugestao-box {
-      background: #ebf8ff;
-      border-left: 4px solid #3182ce;
+
+    .alternativa-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
       padding: 14px 16px;
-      margin: 16px 0;
-      border-radius: 4px;
+      background: var(--cartao);
+      border: 2px solid var(--borda);
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1.05rem;
+      text-align: left;
+      transition: all 0.15s ease;
     }
+
+    .alternativa-btn:hover {
+      border-color: var(--primaria);
+      background: var(--primaria-clara);
+    }
+
+    .alternativa-btn.selecionada {
+      border-color: var(--primaria);
+      background: var(--primaria-clara);
+      font-weight: 700;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .alternativa-btn input[type="radio"] {
+      accent-color: var(--primaria);
+      transform: scale(1.25);
+      margin: 0;
+    }
+
+    /* Botões de ação */
+    .acoes {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    button {
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primario {
+      background: var(--primaria);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-primario:hover {
+      background: var(--primaria-escura);
+    }
+
+    .btn-secundario {
+      background: var(--borda);
+      color: var(--texto);
+    }
+
+    .btn-secundario:hover {
+      background: #CBD5E1;
+    }
+
+    .erro {
+      background: var(--perigo-clara);
+      color: var(--perigo-texto);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* Relatório */
+    .card-resultado {
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--borda);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .selo {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .selo-consolidada { background: var(--sucesso-clara); color: var(--sucesso-texto); }
+    .selo-inconclusiva { background: var(--alerta-clara); color: var(--alerta-texto); }
+    .selo-reforco { background: var(--perigo-clara); color: var(--perigo-texto); }
+
+    .caixa-sugestao {
+      background: var(--primaria-clara);
+      border-left: 5px solid var(--primaria);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 18px 0;
+      font-weight: 600;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 12px;
-      font-size: 0.92rem;
+      margin-top: 14px;
+      font-size: 0.9rem;
     }
+
     th, td {
-      border: 1px solid #e2e8f0;
-      padding: 8px 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--borda);
       text-align: left;
     }
+
     th {
-      background-color: #edf2f7;
+      background: var(--fundo);
+      color: var(--texto-suave);
     }
-    .erro-msg {
-      color: #c53030;
-      font-weight: bold;
-      margin-top: 10px;
+
+    .questao-extra-box {
+      padding: 16px;
+      border: 2px solid var(--alerta);
+      background: #FFFBEB;
+      border-radius: 14px;
+      margin-bottom: 16px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>Assistente de Estudos de Matemática (Protótipo)</h1>
+    <!-- TELA INICIAL -->
+    <section id="tela-inicio">
+      <h1>Assistente de Estudos — Matemática</h1>
+      <p class="subtitulo">Responda com calma, uma questão por vez. Se não souber, pode marcar "Não sei".</p>
 
-    <!-- TELA 1: PROVA -->
-    <section id="tela-prova">
-      <div class="aviso">
-        Use apenas um <strong>código inventado</strong> para identificar o aluno (exemplo: <code>A-001</code>). Não use nomes reais.
+      <div class="campo-grupo">
+        <label class="titulo-campo" for="codigo-aluno">Código do aluno (inventado)</label>
+        <input id="codigo-aluno" type="text" placeholder="Ex: A-001">
       </div>
 
-      <label class="campo" for="codigo-aluno">Código do aluno:</label>
-      <input type="text" id="codigo-aluno" placeholder="Ex: A-001" value="A-001">
+      <div id="erro-inicio" class="erro escondido"></div>
 
-      <div id="container-questoes"></div>
-
-      <div id="erro-prova" class="erro-msg escondido"></div>
-      <button id="btn-finalizar" type="button">Finalizar e ver resultado</button>
+      <div class="acoes">
+        <button id="btn-iniciar" type="button" class="btn-primario">Começar avaliação</button>
+      </div>
     </section>
 
-    <!-- TELA 1B: QUESTÃO EXTRA (quando acertar 3 de 4) -->
+    <!-- TELA DA PROVA (1 PERGUNTA POR VEZ) -->
+    <section id="tela-prova" class="escondido">
+      <div class="progresso-topo">
+        <div class="progresso-info">
+          <span id="texto-progresso">Questão 1 de 40</span>
+          <span id="texto-porcentagem">0%</span>
+        </div>
+        <div class="barra-fundo">
+          <div id="barra-preenchimento" class="barra-preenchimento"></div>
+        </div>
+        <div id="fogos-container" class="fogos-container"></div>
+      </div>
+
+      <div id="mensagem-incentivo" class="incentivo escondido"></div>
+      <div id="badge-habilidade" class="badge-habilidade"></div>
+      <div id="enunciado-atual" class="enunciado"></div>
+      <div id="alternativas-atual" class="alternativas-lista"></div>
+
+      <div id="erro-prova" class="erro escondido"></div>
+
+      <div class="acoes">
+        <button id="btn-voltar" type="button" class="btn-secundario">Voltar</button>
+        <button id="btn-proxima" type="button" class="btn-primario">Próxima</button>
+      </div>
+    </section>
+
+    <!-- TELA EXTRA (PARA HABILIDADES COM 3 ACERTOS) -->
     <section id="tela-extra" class="escondido">
-      <h2>Questão extra</h2>
-      <div class="aviso">
-        O resultado ficou <strong>inconclusivo</strong> (3 acertos de 4). Responda à questão extra abaixo para ajudar o professor na avaliação.
-      </div>
+      <h2>Desafio extra</h2>
+      <p class="subtitulo">Você foi muito bem! Responda a mais esta questão para ajudar o professor a avaliar melhor.</p>
       <div id="container-extras"></div>
-      <div id="erro-extra" class="erro-msg escondido"></div>
-      <button id="btn-concluir-extra" type="button">Ver relatório final</button>
+      <div id="erro-extra" class="erro escondido"></div>
+      <div class="acoes">
+        <button id="btn-concluir-extra" type="button" class="btn-primario">Ver resultado final</button>
+      </div>
     </section>
 
-    <!-- TELA 2: RELATÓRIO -->
+    <!-- TELA DE RELATÓRIO -->
     <section id="tela-relatorio" class="escondido">
-      <h2>Relatório do Diagnóstico</h2>
-      <p><strong>Código do aluno:</strong> <span id="rel-codigo"></span> | <strong>Data:</strong> <span id="rel-data"></span></p>
+      <h1>Relatório da Avaliação</h1>
+      <p id="info-aluno" class="subtitulo"></p>
 
-      <div id="rel-resumo-habilidades"></div>
+      <div id="resumo-habilidades"></div>
+      <div id="caixa-sugestao" class="caixa-sugestao"></div>
 
-      <div class="sugestao-box">
-        <strong>O que estudar primeiro:</strong>
-        <p id="rel-sugestao" style="margin: 6px 0 0 0;"></p>
-      </div>
-
-      <h3>Respostas registradas</h3>
+      <h2>Respostas registradas</h2>
       <table>
         <thead>
           <tr>
@@ -185,13 +398,15 @@
             <th>Questão</th>
             <th>Marcada</th>
             <th>Gabarito</th>
-            <th>Situação</th>
+            <th>Status</th>
           </tr>
         </thead>
-        <tbody id="rel-tabela-respostas"></tbody>
+        <tbody id="tabela-respostas"></tbody>
       </table>
 
-      <button id="btn-nova-prova" type="button" class="secundario" style="margin-left: 0; margin-top: 20px;">Fazer nova avaliação</button>
+      <div class="acoes">
+        <button id="btn-nova-prova" type="button" class="btn-primario">Fazer nova avaliação</button>
+      </div>
     </section>
   </div>
 
@@ -199,6 +414,15 @@
   <script>
     const HABILIDADES = RegrasDiagnostico.HABILIDADES;
 
+    const listaQuestoes = [];
+    HABILIDADES.forEach((hab) => {
+      hab.questoes.forEach((q) => {
+        listaQuestoes.push({ hab, q });
+      });
+    });
+
+    let indiceAtual = 0;
+    let respostasPrincipais = {};
     let estadoAtual = {
       codigoAluno: '',
       data: '',
@@ -207,88 +431,153 @@
       habilidadesComExtra: []
     };
 
-    function renderizarQuestao(habNumero, q, prefixoName) {
-      const div = document.createElement('div');
-      div.className = 'questao';
-
-      const titulo = document.createElement('div');
-      titulo.className = 'questao-titulo';
-      titulo.textContent = `${q.numero}${q.numero === 5 ? ' (extra)' : ''}. ${q.enunciado}`;
-      div.appendChild(titulo);
-
-      Object.entries(q.alternativas).forEach(([letra, texto]) => {
-        const label = document.createElement('label');
-        label.className = 'alternativa';
-
-        const input = document.createElement('input');
-        input.type = 'radio';
-        input.name = `${prefixoName}-h${habNumero}-q${q.numero}`;
-        input.value = letra;
-
-        label.appendChild(input);
-        label.appendChild(document.createTextNode(`${letra}) ${texto}`));
-        div.appendChild(label);
-      });
-
-      return div;
-    }
-
-    function iniciarProva() {
-      const container = document.getElementById('container-questoes');
-      container.innerHTML = '';
-
-      HABILIDADES.forEach((hab) => {
-        const h2 = document.createElement('h2');
-        h2.textContent = hab.nome;
-        container.appendChild(h2);
-
-        hab.questoes.forEach((q) => {
-          container.appendChild(renderizarQuestao(hab.numero, q, 'resp'));
-        });
-      });
-    }
-
     function obterDataHoje() {
       return new Date().toISOString().slice(0, 10);
     }
 
-    document.getElementById('btn-finalizar').addEventListener('click', () => {
-      const codigoAluno = document.getElementById('codigo-aluno').value.trim();
-      const erroEl = document.getElementById('erro-prova');
-      erroEl.classList.add('escondido');
+    function mostrarSecao(id) {
+      ['tela-inicio', 'tela-prova', 'tela-extra', 'tela-relatorio'].forEach((sec) => {
+        document.getElementById(sec).classList.toggle('escondido', sec !== id);
+      });
+    }
 
-      if (!codigoAluno) {
-        erroEl.textContent = 'Digite um código inventado para o aluno (ex: A-001).';
-        erroEl.classList.remove('escondido');
+    function renderizarQuestaoAtual() {
+      const item = listaQuestoes[indiceAtual];
+      const total = listaQuestoes.length;
+      const pct = Math.round(((indiceAtual + 1) / total) * 100);
+
+      document.getElementById('texto-progresso').textContent = `Questão ${indiceAtual + 1} de ${total}`;
+      document.getElementById('texto-porcentagem').textContent = `${pct}%`;
+      document.getElementById('barra-preenchimento').style.width = `${pct}%`;
+
+      document.getElementById('badge-habilidade').textContent = item.hab.nome;
+      document.getElementById('enunciado-atual').textContent = `${item.q.numero}. ${item.q.enunciado}`;
+
+      const incentivoEl = document.getElementById('mensagem-incentivo');
+      if (indiceAtual > 0 && item.q.numero === 1) {
+        incentivoEl.textContent = `Mandou bem! Agora vamos para a Habilidade ${item.hab.numero}.`;
+        incentivoEl.classList.remove('escondido');
+      } else {
+        incentivoEl.classList.add('escondido');
+      }
+
+      const chave = `h${item.hab.numero}-q${item.q.numero}`;
+      const marcadaAnterior = respostasPrincipais[chave] || '';
+      const altContainer = document.getElementById('alternativas-atual');
+      altContainer.innerHTML = '';
+
+      Object.entries(item.q.alternativas).forEach(([letra, texto]) => {
+        const label = document.createElement('label');
+        label.className = 'alternativa-btn' + (marcadaAnterior === letra ? ' selecionada' : '');
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'alternativa-atual';
+        input.value = letra;
+        input.checked = marcadaAnterior === letra;
+
+        input.addEventListener('change', () => {
+          respostasPrincipais[chave] = letra;
+          document.querySelectorAll('.alternativa-btn').forEach((el) => el.classList.remove('selecionada'));
+          label.classList.add('selecionada');
+          document.getElementById('erro-prova').classList.add('escondido');
+        });
+
+        label.appendChild(input);
+        label.appendChild(document.createTextNode(`${letra}) ${texto}`));
+        altContainer.appendChild(label);
+      });
+
+      document.getElementById('btn-voltar').disabled = indiceAtual === 0;
+      document.getElementById('btn-proxima').textContent =
+        indiceAtual === total - 1 ? 'Finalizar e ver resultado' : 'Próxima';
+      document.getElementById('erro-prova').classList.add('escondido');
+    }
+
+    document.getElementById('btn-iniciar').addEventListener('click', () => {
+      const codigo = document.getElementById('codigo-aluno').value.trim();
+      const erroInicio = document.getElementById('erro-inicio');
+      if (!codigo) {
+        erroInicio.textContent = 'Digite um código inventado para o aluno (ex: A-001).';
+        erroInicio.classList.remove('escondido');
+        return;
+      }
+      erroInicio.classList.add('escondido');
+      indiceAtual = 0;
+      respostasPrincipais = {};
+      estadoAtual.codigoAluno = codigo;
+      estadoAtual.data = obterDataHoje();
+      mostrarSecao('tela-prova');
+      renderizarQuestaoAtual();
+    });
+
+    document.getElementById('btn-voltar').addEventListener('click', () => {
+      if (indiceAtual > 0) {
+        indiceAtual--;
+        renderizarQuestaoAtual();
+      }
+    });
+
+    document.getElementById('btn-proxima').addEventListener('click', () => {
+      const item = listaQuestoes[indiceAtual];
+      const chave = `h${item.hab.numero}-q${item.q.numero}`;
+      const erroProva = document.getElementById('erro-prova');
+
+      if (!respostasPrincipais[chave]) {
+        erroProva.textContent = 'Escolha uma alternativa antes de continuar.';
+        erroProva.classList.remove('escondido');
         return;
       }
 
-      const dataHoje = obterDataHoje();
+      if (indiceAtual < listaQuestoes.length - 1) {
+        indiceAtual++;
+        renderizarQuestaoAtual();
+        soltarFogos(Math.round(((indiceAtual + 1) / listaQuestoes.length) * 100));
+      } else {
+        finalizarPrincipais();
+      }
+    });
+
+    function soltarFogos(pct) {
+      const container = document.getElementById('fogos-container');
+      if (!container) return;
+      const cores = ['#4F46E5', '#10B981', '#F59E0B', '#EC4899', '#3B82F6'];
+      for (let i = 0; i < 14; i++) {
+        const faisca = document.createElement('span');
+        faisca.className = 'faisca';
+        faisca.style.left = `${Math.min(Math.max(pct, 5), 95)}%`;
+        faisca.style.top = '24px';
+        faisca.style.background = cores[i % cores.length];
+        const angulo = (Math.PI * 2 * i) / 14;
+        const distancia = 20 + Math.random() * 28;
+        faisca.style.setProperty('--tx', `${Math.cos(angulo) * distancia}px`);
+        faisca.style.setProperty('--ty', `${Math.sin(angulo) * distancia}px`);
+        container.appendChild(faisca);
+        setTimeout(() => faisca.remove(), 700);
+      }
+    }
+
+    function finalizarPrincipais() {
       const registros = [];
       const avaliacoes = {};
       const habilidadesComExtra = [];
 
-      for (const hab of HABILIDADES) {
+      HABILIDADES.forEach((hab) => {
         let acertos = 0;
-        for (const q of hab.questoes) {
-          const marcada = document.querySelector(`input[name="resp-h${hab.numero}-q${q.numero}"]:checked`);
-          if (!marcada) {
-            erroEl.textContent = `Responda todas as questões antes de continuar (faltou a questão ${q.numero} da Habilidade ${hab.numero}).`;
-            erroEl.classList.remove('escondido');
-            return;
-          }
-          const acertou = marcada.value === q.gabarito;
+        hab.questoes.forEach((q) => {
+          const marcada = respostasPrincipais[`h${hab.numero}-q${q.numero}`];
+          const acertou = marcada === q.gabarito;
           if (acertou) acertos++;
 
           registros.push(RegrasDiagnostico.criarRegistroResposta({
-            codigoAluno,
-            data: dataHoje,
+            codigoAluno: estadoAtual.codigoAluno,
+            data: estadoAtual.data,
             habilidade: hab.numero,
             numeroQuestao: q.numero,
-            alternativaMarcada: marcada.value,
+            alternativaMarcada: marcada,
             acertou
           }));
-        }
+        });
 
         const aval = RegrasDiagnostico.avaliarHabilidade(acertos);
         avaliacoes[hab.numero] = {
@@ -300,93 +589,112 @@
         if (aval.precisaExtra) {
           habilidadesComExtra.push(hab);
         }
-      }
+      });
 
-      estadoAtual = {
-        codigoAluno,
-        data: dataHoje,
-        registros,
-        avaliacoes,
-        habilidadesComExtra
-      };
+      estadoAtual.registros = registros;
+      estadoAtual.avaliacoes = avaliacoes;
+      estadoAtual.habilidadesComExtra = habilidadesComExtra;
 
       if (habilidadesComExtra.length > 0) {
-        mostrarTelaExtra(habilidadesComExtra);
+        const containerExtras = document.getElementById('container-extras');
+        containerExtras.innerHTML = '';
+        habilidadesComExtra.forEach((hab) => {
+          const box = document.createElement('div');
+          box.className = 'questao-extra-box';
+
+          const titulo = document.createElement('div');
+          titulo.className = 'badge-habilidade';
+          titulo.textContent = hab.nome;
+          box.appendChild(titulo);
+
+          const enunc = document.createElement('div');
+          enunc.className = 'enunciado';
+          enunc.textContent = `${hab.extra.numero} (extra). ${hab.extra.enunciado}`;
+          box.appendChild(enunc);
+
+          const lista = document.createElement('div');
+          lista.className = 'alternativas-lista';
+          Object.entries(hab.extra.alternativas).forEach(([letra, texto]) => {
+            const label = document.createElement('label');
+            label.className = 'alternativa-btn';
+
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = `extra-h${hab.numero}-q${hab.extra.numero}`;
+            input.value = letra;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(`${letra}) ${texto}`));
+            lista.appendChild(label);
+          });
+          box.appendChild(lista);
+          containerExtras.appendChild(box);
+        });
+        mostrarSecao('tela-extra');
       } else {
         mostrarRelatorio();
       }
-    });
-
-    function mostrarTelaExtra(habilidadesComExtra) {
-      document.getElementById('tela-prova').classList.add('escondido');
-      document.getElementById('tela-extra').classList.remove('escondido');
-      const container = document.getElementById('container-extras');
-      container.innerHTML = '';
-
-      habilidadesComExtra.forEach((hab) => {
-        const h3 = document.createElement('h3');
-        h3.textContent = hab.nome;
-        container.appendChild(h3);
-        container.appendChild(renderizarQuestao(hab.numero, hab.extra, 'extra'));
-      });
     }
 
     document.getElementById('btn-concluir-extra').addEventListener('click', () => {
-      const erroEl = document.getElementById('erro-extra');
-      erroEl.classList.add('escondido');
+      const erroExtra = document.getElementById('erro-extra');
+      erroExtra.classList.add('escondido');
 
       for (const hab of estadoAtual.habilidadesComExtra) {
         const marcada = document.querySelector(`input[name="extra-h${hab.numero}-q${hab.extra.numero}"]:checked`);
         if (!marcada) {
-          erroEl.textContent = `Responda a questão extra da Habilidade ${hab.numero}.`;
-          erroEl.classList.remove('escondido');
+          erroExtra.textContent = `Responda a questão extra da Habilidade ${hab.numero}.`;
+          erroExtra.classList.remove('escondido');
           return;
         }
-        const acertou = marcada.value === hab.extra.gabarito;
         estadoAtual.registros.push(RegrasDiagnostico.criarRegistroResposta({
           codigoAluno: estadoAtual.codigoAluno,
           data: estadoAtual.data,
           habilidade: hab.numero,
           numeroQuestao: hab.extra.numero,
           alternativaMarcada: marcada.value,
-          acertou
+          acertou: marcada.value === hab.extra.gabarito
         }));
       }
 
       mostrarRelatorio();
     });
 
-    function classeBadge(resultado) {
-      if (resultado === 'consolidada') return 'badge-consolidada';
-      if (resultado === 'inconclusiva') return 'badge-inconclusiva';
-      return 'badge-reforco';
-    }
-
     function mostrarRelatorio() {
-      document.getElementById('tela-prova').classList.add('escondido');
-      document.getElementById('tela-extra').classList.add('escondido');
-      document.getElementById('tela-relatorio').classList.remove('escondido');
+      mostrarSecao('tela-relatorio');
+      document.getElementById('info-aluno').textContent =
+        `Aluno: ${estadoAtual.codigoAluno} | Data: ${estadoAtual.data}`;
 
-      document.getElementById('rel-codigo').textContent = estadoAtual.codigoAluno;
-      document.getElementById('rel-data').textContent = estadoAtual.data;
-
-      const resumoEl = document.getElementById('rel-resumo-habilidades');
+      const resumoEl = document.getElementById('resumo-habilidades');
       resumoEl.innerHTML = '';
 
       HABILIDADES.forEach((hab) => {
-        const av = estadoAtual.avaliacoes[hab.numero];
-        const p = document.createElement('p');
-        p.innerHTML = `<strong>${hab.nome}:</strong> ${av.acertosPrincipais}/4 acertos — <span class="badge ${classeBadge(av.resultado)}">${av.resultado}</span>`;
-        resumoEl.appendChild(p);
+        const aval = estadoAtual.avaliacoes[hab.numero];
+        const card = document.createElement('div');
+        card.className = 'card-resultado';
+
+        const info = document.createElement('div');
+        info.innerHTML = `<strong>${hab.nome}</strong><br><small>${aval.acertosPrincipais} de 4 acertos</small>`;
+
+        const selo = document.createElement('span');
+        selo.className = 'selo ' + (
+          aval.resultado === 'consolidada' ? 'selo-consolidada' :
+          aval.resultado === 'inconclusiva' ? 'selo-inconclusiva' : 'selo-reforco'
+        );
+        selo.textContent = aval.resultado;
+
+        card.appendChild(info);
+        card.appendChild(selo);
+        resumoEl.appendChild(card);
       });
 
       const sugestao = RegrasDiagnostico.sugerirEstudo(
         estadoAtual.avaliacoes[1].resultado,
         estadoAtual.avaliacoes[2].resultado
       );
-      document.getElementById('rel-sugestao').textContent = sugestao;
+      document.getElementById('caixa-sugestao').textContent = sugestao;
 
-      const tbody = document.getElementById('rel-tabela-respostas');
+      const tbody = document.getElementById('tabela-respostas');
       tbody.innerHTML = '';
       estadoAtual.registros.forEach((reg) => {
         const hab = HABILIDADES.find((h) => h.numero === reg.habilidade);
@@ -407,12 +715,9 @@
     }
 
     document.getElementById('btn-nova-prova').addEventListener('click', () => {
-      document.getElementById('tela-relatorio').classList.add('escondido');
-      document.getElementById('tela-prova').classList.remove('escondido');
-      iniciarProva();
+      document.getElementById('codigo-aluno').value = '';
+      mostrarSecao('tela-inicio');
     });
-
-    iniciarProva();
   </script>
 </body>
 </html>
