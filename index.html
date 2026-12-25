@@ -337,6 +337,15 @@
       <p class="subtitulo">Responda com calma, uma questão por vez. Se não souber, pode marcar "Não sei".</p>
 
       <div class="campo-grupo">
+        <label class="titulo-campo" for="seletor-materia">Escolha a matéria</label>
+        <select id="seletor-materia" style="width: 100%; padding: 14px 16px; font-size: 1.05rem; border: 2px solid var(--borda); border-radius: 12px; background: #fff;">
+          <option value="matematica">Matemática</option>
+          <option value="portugues">Português</option>
+          <option value="historia">História</option>
+        </select>
+      </div>
+
+      <div class="campo-grupo">
         <label class="titulo-campo" for="codigo-aluno">Código do aluno (inventado)</label>
         <input id="codigo-aluno" type="text" placeholder="Ex: A-001">
       </div>
@@ -415,14 +424,18 @@
 
   <script src="regras.js"></script>
   <script>
-    const HABILIDADES = RegrasDiagnostico.HABILIDADES;
-
-    const listaQuestoes = [];
-    HABILIDADES.forEach((hab) => {
-      hab.questoes.forEach((q) => {
-        listaQuestoes.push({ hab, q });
+    let HABILIDADES = RegrasDiagnostico.HABILIDADES;
+    let listaQuestoes = [];
+    function carregarMateria(chaveMateria) {
+      HABILIDADES = (RegrasDiagnostico.MATERIAS && RegrasDiagnostico.MATERIAS[chaveMateria]) || RegrasDiagnostico.HABILIDADES;
+      listaQuestoes = [];
+      HABILIDADES.forEach((hab) => {
+        hab.questoes.forEach((q) => {
+          listaQuestoes.push({ hab, q });
+        });
       });
-    });
+    }
+    carregarMateria('matematica');
 
     let indiceAtual = 0;
     let respostasPrincipais = {};
@@ -506,6 +519,8 @@
         return;
       }
       erroInicio.classList.add('escondido');
+      const materiaEscolhida = document.getElementById('seletor-materia').value;
+      carregarMateria(materiaEscolhida);
       indiceAtual = 0;
       respostasPrincipais = {};
       estadoAtual.codigoAluno = codigo;

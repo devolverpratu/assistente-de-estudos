@@ -493,10 +493,133 @@
     }
   ];
 
+  const PORTUGUES = [
+    {
+      numero: 1,
+      nome: 'Habilidade 1: Localizar informações explícitas e ideia principal',
+      questoes: [
+        { numero: 1, enunciado: 'Leia: "A biblioteca da escola abrirá às 8h nas segundas e quartas." Em quais dias ela abre às 8h?', alternativas: { A: 'Terças e quintas', B: 'Segundas e quartas', C: 'Todos os dias', D: 'Apenas sextas', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 2, enunciado: 'Em um cartaz: "Traga sua garrafinha reutilizável e ajude a reduzir o plástico na escola." Qual é a ideia principal?', alternativas: { A: 'Vender garrafas na escola', B: 'Proibir beber água', C: 'Incentivar o uso de garrafa reutilizável para reduzir plástico', D: 'Trocar os bebedouros', E: 'Não sei' }, gabarito: 'C' },
+        { numero: 3, enunciado: 'Leia: "O torneio de xadrez terá 16 participantes, divididos em 4 grupos." Quantos participantes haverá ao todo?', alternativas: { A: '4', B: '16', C: '20', D: '12', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 4, enunciado: 'Ana leu a frase "O museu fecha às 17h" e disse que fecha às 15h. O que está correto dizer?', alternativas: { A: 'Ana acertou', B: 'O texto informa que fecha às 17h', C: 'O texto não cita horário', D: 'Fecha ao meio-dia', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Leia: "Devido à chuva, a feira de ciências foi transferida para o ginásio." Por que a feira mudou de lugar?', alternativas: { A: 'Falta de alunos', B: 'Por causa da chuva', C: 'Reforma no ginásio', D: 'Feriado escolar', E: 'Não sei' }, gabarito: 'B' }
+    },
+    {
+      numero: 2,
+      nome: 'Habilidade 2: Inferir sentido e informações implícitas',
+      questoes: [
+        { numero: 1, enunciado: 'Na frase "Pedro tirou o casaco assim que entrou na sala", o que se pode concluir?', alternativas: { A: 'Estava frio na sala', B: 'Estava mais quente dentro da sala', C: 'Pedro perdeu o casaco', D: 'A sala estava vazia', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 2, enunciado: 'Em "Depois de estudar a semana inteira, Carla sorriu ao ver a nota", o que o sorriso indica?', alternativas: { A: 'Tristeza', B: 'Satisfação com o resultado', C: 'Cansaço apenas', D: 'Dúvida na prova', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 3, enunciado: 'Na expressão "Ele tem um coração de ouro", o que significa "coração de ouro"?', alternativas: { A: 'É muito rico', B: 'É uma pessoa bondosa', C: 'Tem problema de saúde', D: 'Gosta de joias', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 4, enunciado: 'Lucas leu "O ônibus passou vazio" e concluiu que havia muita gente dentro. O que está correto?', alternativas: { A: 'Lucas acertou', B: 'Vazio indica que não havia passageiros', C: 'Indica que o ônibus quebrou', D: 'Indica que estava atrasado', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Em "Mariana olhou o relógio e começou a correr", o que provavelmente está acontecendo?', alternativas: { A: 'Ela está atrasada', B: 'Ela quer dormir', C: 'O relógio parou', D: 'Ela chegou cedo demais', E: 'Não sei' }, gabarito: 'A' }
+    },
+    {
+      numero: 3,
+      nome: 'Habilidade 3: Gênero textual, finalidade e interlocutor',
+      questoes: [
+        { numero: 1, enunciado: 'Qual é a finalidade principal de uma receita culinária?', alternativas: { A: 'Contar uma história de ficção', B: 'Ensinar o passo a passo de um preparo', C: 'Convencer o leitor a votar', D: 'Noticiar um acidente', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 2, enunciado: 'Um texto com título "Vacinação contra gripe começa segunda-feira" e dados de postos de saúde é:', alternativas: { A: 'Um poema', B: 'Uma notícia ou informativo', C: 'Uma fábula', D: 'Uma piada', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 3, enunciado: 'Para quem geralmente é escrito um bilhete escolar colado na agenda do aluno?', alternativas: { A: 'Para os pais ou responsáveis', B: 'Para o prefeito', C: 'Para turistas', D: 'Para jornalistas', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 4, enunciado: 'Pedro disse que uma bula de remédio serve para divertir o leitor. O que está correto dizer?', alternativas: { A: 'Pedro acertou', B: 'Serve para orientar sobre o uso seguro do medicamento', C: 'Serve para vender roupas', D: 'É um conto de terror', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Qual gênero textual costuma ter balões de fala e sequência de quadros?', alternativas: { A: 'Artigo de opinião', B: 'História em quadrinhos', C: 'Carta formal', D: 'Lista de compras', E: 'Não sei' }, gabarito: 'B' }
+    },
+    {
+      numero: 4,
+      nome: 'Habilidade 4: Coesão e coerência (pronomes, conectivos e pontuação)',
+      questoes: [
+        { numero: 1, enunciado: 'Em "Marcos comprou um livro e o leu em dois dias", a palavra "o" se refere a:', alternativas: { A: 'Marcos', B: 'Livro', C: 'Dois dias', D: 'Comprou', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 2, enunciado: 'Qual conectivo completa melhor: "Estudei bastante, ___ consegui tirar uma boa nota"?', alternativas: { A: 'porém', B: 'portanto', C: 'embora', D: 'apesar de', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 3, enunciado: 'Em "Queria ir ao parque, mas começou a chover", a palavra "mas" indica:', alternativas: { A: 'Explicação', B: 'Oposição / contraste', C: 'Tempo', D: 'Lugar', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 4, enunciado: 'Ana escreveu: "Comprei lápis borracha caderno e régua." O que falta para melhorar a pontuação?', alternativas: { A: 'Pontos de interrogação', B: 'Vírgulas entre os itens da lista', C: 'Ponto de exclamação no meio', D: 'Aspas em todas as palavras', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Em "As alunas chegaram cedo porque queriam ensaiar", "porque" indica:', alternativas: { A: 'Causa / motivo', B: 'Oposição', C: 'Condição', D: 'Comparação', E: 'Não sei' }, gabarito: 'A' }
+    },
+    {
+      numero: 5,
+      nome: 'Habilidade 5: Fato x opinião e argumentos',
+      questoes: [
+        { numero: 1, enunciado: 'Qual frase apresenta um FATO (e não apenas uma opinião)?', alternativas: { A: 'Matemática é a matéria mais legal', B: 'O Brasil fica na América do Sul', C: 'Esse filme é muito chato', D: 'Verão é a melhor estação', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 2, enunciado: 'Qual frase expressa uma OPINIÃO?', alternativas: { A: 'A água ferve a 100 °C ao nível do mar', B: 'A aula começou às 7h30', C: 'Acredito que ler todos os dias melhora a escrita', D: 'O ano tem 12 meses', E: 'Não sei' }, gabarito: 'C' },
+        { numero: 3, enunciado: 'Em um texto defendendo mais áreas verdes na cidade, qual é um argumento válido?', alternativas: { A: 'Árvores ajudam a reduzir o calor e melhorar o ar', B: 'Eu não gosto de carros', C: 'Verde é uma cor bonita', D: 'Ninguém anda a pé', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 4, enunciado: 'Lucas disse que "A escola tem 12 salas" é uma opinião. O que está correto dizer?', alternativas: { A: 'Lucas acertou', B: 'É um fato, pois pode ser verificado', C: 'É uma metáfora', D: 'É uma ordem', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Em "O projeto de reciclagem reduziu o lixo em 30%, o que mostra sua importância", o trecho "reduziu o lixo em 30%" é:', alternativas: { A: 'Um dado/fato usado como argumento', B: 'Uma opinião sem base', C: 'Uma pergunta', D: 'Um pedido', E: 'Não sei' }, gabarito: 'A' }
+    }
+  ];
+
+  const HISTORIA = [
+    {
+      numero: 1,
+      nome: 'Habilidade 1: Tempo histórico, fontes históricas e linha do tempo',
+      questoes: [
+        { numero: 1, enunciado: 'Qual opção é um exemplo de fonte histórica escrita?', alternativas: { A: 'Uma carta antiga', B: 'Uma ponta de flecha de pedra', C: 'Uma pintura na caverna', D: 'Uma música cantada sem registro', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 2, enunciado: 'Um século corresponde a quantos anos?', alternativas: { A: '10 anos', B: '50 anos', C: '100 anos', D: '1.000 anos', E: 'Não sei' }, gabarito: 'C' },
+        { numero: 3, enunciado: 'O ano de 1500 pertence a qual século?', alternativas: { A: 'Século XIV', B: 'Século XV', C: 'Século XVI', D: 'Século XX', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 4, enunciado: 'Pedro disse que apenas documentos escritos servem como fonte histórica. O que está correto?', alternativas: { A: 'Pedro acertou', B: 'Objetos, fotos, relatos orais e construções também são fontes históricas', C: 'Só livros impressos valem', D: 'Fontes históricas não existem', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Em uma linha do tempo, o que significa a sigla "a.C."?', alternativas: { A: 'Antes de Cristo', B: 'Ano Corrente', C: 'Após Cristo', D: 'Antes da Constituição', E: 'Não sei' }, gabarito: 'A' }
+    },
+    {
+      numero: 2,
+      nome: 'Habilidade 2: Antiguidade, cidadania e primeiras sociedades',
+      questoes: [
+        { numero: 1, enunciado: 'Por que muitas civilizações antigas (como Egito e Mesopotâmia) surgiram perto de grandes rios?', alternativas: { A: 'Para facilitar a agricultura, água e transporte', B: 'Porque não havia terra firme longe deles', C: 'Para fugir do sol', D: 'Para construir navios a vapor', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 2, enunciado: 'Na Grécia Antiga (Atenas), quem podia participar diretamente das decisões da democracia?', alternativas: { A: 'Todos os moradores, sem exceção', B: 'Apenas homens livres, adultos e filhos de atenienses', C: 'Apenas mulheres e escravizados', D: 'Apenas estrangeiros', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 3, enunciado: 'Qual era a principal função das pirâmides no Egito Antigo?', alternativas: { A: 'Escolas públicas', B: 'Túmulos dos faraós', C: 'Mercados de alimentos', D: 'Quartéis militares', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 4, enunciado: 'Ana disse que a democracia ateniense era igual à de hoje, onde todos votam. O que está correto?', alternativas: { A: 'Ana acertou', B: 'Na Atenas antiga, mulheres, estrangeiros e escravizados não votavam', C: 'Só estrangeiros votavam', D: 'Não havia votação em Atenas', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'A transição do nomadismo para o sedentarismo na Pré-História ocorreu principalmente por causa:', alternativas: { A: 'Do desenvolvimento da agricultura e domesticação de animais', B: 'Da invenção da internet', C: 'Da construção de fábricas', D: 'Das grandes navegações', E: 'Não sei' }, gabarito: 'A' }
+    },
+    {
+      numero: 3,
+      nome: 'Habilidade 3: Idade Média, feudalismo e transição',
+      questoes: [
+        { numero: 1, enunciado: 'No feudalismo europeu, quem trabalhava nas terras em troca de proteção do senhor feudal?', alternativas: { A: 'Os servos', B: 'Os reis', C: 'Os presidentes', D: 'Os navegadores', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 2, enunciado: 'Qual instituição teve enorme poder político, econômico e cultural na Europa Medieval?', alternativas: { A: 'A Igreja Católica', B: 'A ONU', C: 'Os sindicatos industriais', D: 'As bolsas de valores', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 3, enunciado: 'O que caracterizou o Renascimento Cultural nos séculos XIV a XVI?', alternativas: { A: 'Valorização da razão, das artes e da cultura greco-romana', B: 'Fim completo das cidades', C: 'Proibição da pintura', D: 'Retorno às cavernas', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 4, enunciado: 'Lucas disse que na Idade Média a economia era baseada em fábricas modernas. O que está correto?', alternativas: { A: 'Lucas acertou', B: 'A base era agrária (rural), ligada aos feudos', C: 'Era baseada apenas em petróleo', D: 'Não havia trabalho no campo', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'O crescimento do comércio e das cidades no fim da Idade Média fortaleceu qual grupo social?', alternativas: { A: 'A burguesia', B: 'Os faraós', C: 'Os bandeirantes', D: 'Os gladiadores', E: 'Não sei' }, gabarito: 'A' }
+    },
+    {
+      numero: 4,
+      nome: 'Habilidade 4: Grandes Navegações e colonização do Brasil',
+      questoes: [
+        { numero: 1, enunciado: 'Qual foi um dos principais objetivos das Grandes Navegações europeias no século XV?', alternativas: { A: 'Buscar novas rotas marítimas para especiarias e riquezas', B: 'Explorar o espaço sideral', C: 'Construir ferrovias na América', D: 'Acabar com o comércio', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 2, enunciado: 'Qual foi a primeira grande atividade econômica explorada pelos portugueses no litoral do Brasil?', alternativas: { A: 'Extração de pau-brasil', B: 'Indústria automobilística', C: 'Cultivo de soja', D: 'Mineração de petróleo', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 3, enunciado: 'Sobre os povos indígenas e africanos no Brasil colonial, é correto afirmar que:', alternativas: { A: 'Foram fundamentais na formação cultural e resistiram à escravização', B: 'Não tiveram influência na cultura brasileira', C: 'Aceitaram tudo sem resistência', D: 'Não viviam no território antes de 1800', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 4, enunciado: 'Pedro disse que o Brasil estava vazio quando os portugueses chegaram em 1500. O que está correto?', alternativas: { A: 'Pedro acertou', B: 'O território já era habitado por milhões de indígenas de diversos povos', C: 'Só havia europeus aqui', D: 'Não havia habitantes na América', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'Os quilombos, como o de Palmares, representavam:', alternativas: { A: 'Comunidades de resistência formadas por pessoas escravizadas que fugiam', B: 'Portos portugueses na Europa', C: 'Escolas reais da corte', D: 'Fábricas de tecido', E: 'Não sei' }, gabarito: 'A' }
+    },
+    {
+      numero: 5,
+      nome: 'Habilidade 5: Iluminismo, Revolução Industrial e independências',
+      questoes: [
+        { numero: 1, enunciado: 'Qual era uma das principais ideias do Iluminismo no século XVIII?', alternativas: { A: 'Uso da razão, liberdade e crítica ao absolutismo', B: 'Poder total e sem limites para o rei', C: 'Fim da ciência', D: 'Proibição de livros', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 2, enunciado: 'A Revolução Industrial começou na Inglaterra e trouxe como principal mudança:', alternativas: { A: 'O uso de máquinas a vapor e o crescimento das fábricas e cidades', B: 'O fim do uso de energia', C: 'O retorno ao feudalismo', D: 'A proibição do comércio', E: 'Não sei' }, gabarito: 'A' },
+        { numero: 3, enunciado: 'Em que ano ocorreu a Independência do Brasil?', alternativas: { A: '1500', B: '1822', C: '1889', D: '1930', E: 'Não sei' }, gabarito: 'B' },
+        { numero: 4, enunciado: 'Ana disse que a Revolução Industrial melhorou imediatamente as condições de trabalho, com jornadas curtas. O que está correto?', alternativas: { A: 'Ana acertou', B: 'No início, havia jornadas longas, baixos salários e trabalho infantil', C: 'Não havia operários nas fábricas', D: 'Todos trabalhavam apenas 2 horas por dia', E: 'Não sei' }, gabarito: 'B' }
+      ],
+      extra: { numero: 5, enunciado: 'A Revolução Francesa de 1789 teve como lema principal:', alternativas: { A: 'Liberdade, Igualdade e Fraternidade', B: 'Ordem e Feudalismo', C: 'Paz e Absolutismo', D: 'Comércio e Império', E: 'Não sei' }, gabarito: 'A' }
+    }
+  ];
+
+  const MATERIAS = {
+    matematica: HABILIDADES,
+    portugues: PORTUGUES,
+    historia: HISTORIA
+  };
+
   return {
     avaliarHabilidade,
     sugerirEstudo,
     criarRegistroResposta,
-    HABILIDADES
+    HABILIDADES,
+    MATERIAS
   };
 }));

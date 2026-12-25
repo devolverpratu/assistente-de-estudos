@@ -170,6 +170,17 @@
       );
     });
 
+    testar(
+      'Matérias Português e História possuem 5 habilidades cada (4 principais + 1 extra)',
+      Boolean(
+        RegrasDiagnostico.MATERIAS &&
+        Array.isArray(RegrasDiagnostico.MATERIAS.portugues) &&
+        RegrasDiagnostico.MATERIAS.portugues.length === 5 &&
+        Array.isArray(RegrasDiagnostico.MATERIAS.historia) &&
+        RegrasDiagnostico.MATERIAS.historia.length === 5
+      )
+    );
+
     document.getElementById('resumo').textContent = `${passaram} de ${total} testes passaram.`;
   </script>
 </body>
