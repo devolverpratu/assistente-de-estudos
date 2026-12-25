@@ -15,6 +15,7 @@ const { chromium } = require('playwright');
   async function simularAluno(materia, codigo, totalQuestoes) {
     await page.selectOption('#seletor-materia', materia);
     await page.fill('#codigo-aluno', codigo);
+    await page.fill('#pin-aluno', '1234');
     await page.click('#btn-iniciar');
 
     for (let i = 0; i < totalQuestoes; i++) {

@@ -350,6 +350,11 @@
         <input id="codigo-aluno" type="text" placeholder="Ex: A-001">
       </div>
 
+      <div class="campo-grupo">
+        <label class="titulo-campo" for="pin-aluno">PIN de acesso (4 dígitos)</label>
+        <input id="pin-aluno" type="password" inputmode="numeric" maxlength="4" placeholder="Ex: 1234" style="width: 100%; padding: 14px 16px; font-size: 1.1rem; border: 2px solid var(--borda); border-radius: 12px;">
+      </div>
+
       <div id="erro-inicio" class="erro escondido"></div>
 
       <div class="acoes">
@@ -551,9 +556,15 @@
 
     document.getElementById('btn-iniciar').addEventListener('click', () => {
       const codigo = document.getElementById('codigo-aluno').value.trim();
+      const pin = document.getElementById('pin-aluno').value.trim();
       const erroInicio = document.getElementById('erro-inicio');
       if (!codigo) {
         erroInicio.textContent = 'Digite um código inventado para o aluno (ex: A-001).';
+        erroInicio.classList.remove('escondido');
+        return;
+      }
+      if (!/^\d{4}$/.test(pin)) {
+        erroInicio.textContent = 'Digite um PIN numérico de 4 dígitos (ex: 1234).';
         erroInicio.classList.remove('escondido');
         return;
       }
@@ -717,7 +728,29 @@
       mostrarRelatorio();
     });
 
+    const SUPABASE_URL = '';
+    const SUPABASE_ANON_KEY = '';
+
+    async function salvarNoSupabase(registros) {
+      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return;
+      try {
+        await fetch(`${SUPABASE_URL}/rest/v1/respostas`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            Prefer: 'return=minimal'
+          },
+          body: JSON.stringify(registros)
+        });
+      } catch (e) {
+        console.warn('Não foi possível salvar no Supabase:', e);
+      }
+    }
+
     function mostrarRelatorio() {
+      salvarNoSupabase(estadoAtual.registros);
       mostrarSecao('tela-relatorio');
       document.getElementById('info-aluno').textContent =
         `Aluno: ${estadoAtual.codigoAluno} | Data: ${estadoAtual.data}`;
@@ -773,6 +806,7 @@
 
     document.getElementById('btn-nova-prova').addEventListener('click', () => {
       document.getElementById('codigo-aluno').value = '';
+      document.getElementById('pin-aluno').value = '';
       mostrarSecao('tela-inicio');
     });
   </script>
